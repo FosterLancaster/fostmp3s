@@ -167,6 +167,7 @@ audio {
   color: #d3d3d3;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 /*----Bars----*/
 .Password {
@@ -483,12 +484,6 @@ audio {
   justify-content: center;  /* horizontal center in MusicButton */
   cursor: pointer;
 }
-#playBtn {
-  z-index: 1;
-}
-#buyBtn {
-  z-index: 1;
-}
 #playBtn,
 #buyBtn {
   cursor: pointer;
@@ -500,13 +495,7 @@ audio {
   justify-content: center;
   position: relative;
   overflow: visible;
-}
-#playLogo,
-#buyLogo {
-  height: auto;
-  width: 100px;
-  max-width: 100%;
-  z-index: 3;
+  z-index: auto;
 }
 #playLogo {
   cursor: pointer;
@@ -515,6 +504,13 @@ audio {
 }
 #buyLogo {
   display: block;
+}
+#playLogo,
+#buyLogo {
+  height: auto;
+  width: 100px;
+  max-width: 100%;
+  z-index: 3;
 }
 .Emphasis,
 .fostmp3sdesign {
