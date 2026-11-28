@@ -20,6 +20,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'futura';
+  background-color: #000000;
 }
 a {
   color: #ddddb9;
@@ -113,10 +114,10 @@ audio {
 .nextprev-btn:hover, 
 .EmbedBtn:hover, 
 .SupBtn:hover {
-  background-color: rgba(255, 255, 255, .8);
+  background-color: rgba(100, 99, 99, .8);
 }
 .EngageBar td:hover {
-  background-color: rgba(255, 255, 255, .8);
+  background-color: rgba(100, 99, 99, .8);
 }
 .progressBar:hover {
   background-color: #7D7F7C;
@@ -327,7 +328,7 @@ audio {
   background-repeat: no-repeat;
 }
 .shuffleBtn:hover {
-  background-color: rgba(255, 255, 255, .8);
+  background-color: rgba(100, 99, 99, .8);
 }
 .OffMusicHeader {
   -webkit-text-stroke: .075em #cbcbcb;
@@ -518,7 +519,7 @@ audio {
 }
 .Emphasis,
 .fostmp3sdesign {
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   top: 50%;
   left: 50%;
@@ -596,8 +597,14 @@ audio {
   width: 100px;
   display: block;
 }
+.ControlBar > table {
+  width: 100%;
+}
+.ControlBar > table > tbody > tr > td:has(> .progressBar) {
+  width: 100%;
+}
 .progressBar {
-  width: 70px;
+  width: auto;
   height: 10px;
   max-width: 100%;
   background-color: rgba(0, 0, 0, .5);
@@ -666,16 +673,17 @@ input[type="range"]::-webkit-slider-thumb {
 }
 #SupOverlay {
   position: fixed;
-  top: 0px;
+  bottom: 0px;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 0%;
   background: transparent;
-  display: none;
+  display: block;
   justify-content: center;
   align-items: center;
   z-index: 10;
   color: #474747;
+  transition-duration: .3s;
 }
 .SupContent {
   height: 100%;
@@ -1897,7 +1905,7 @@ const supOverlay = document.getElementById("SupOverlay");
 
 if (new URLSearchParams(window.location.search).get("sup") === "true") {
   if (supOverlay) {
-    supOverlay.style.display = "flex";
+    supOverlay.style.height = "100%";
     loadSup();
   }
 }
@@ -2441,7 +2449,7 @@ document.getElementById("SupBtn").onclick = function(e) {
 
   e.preventDefault();
 
-  document.getElementById("SupOverlay").style.display = "flex";
+  document.getElementById("SupOverlay").style.height = "100%";
 
 //---- Only load if it hasn't already loaded
   if (!supLoaded && !supLoading) {
@@ -2454,11 +2462,11 @@ document.getElementById("SupBtn").onclick = function(e) {
 //---- CLOSE SUP
 
 document.getElementById("closeSup").onclick = function() {
-  document.getElementById("SupOverlay").style.display = "none";
+  document.getElementById("SupOverlay").style.height = "0%";
 };
 
 document.getElementById("openMp3s").onclick = function() {
-  document.getElementById("SupOverlay").style.display = "none";
+  document.getElementById("SupOverlay").style.height = "0%";
 };
 
 //---- ESCAPE HTML
