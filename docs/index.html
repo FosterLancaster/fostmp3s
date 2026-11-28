@@ -1241,7 +1241,7 @@ border: solid 1px #ffffff;
       <tr>
         <!-- Left: Profile Image -->
         <td>
-        <img class="ProfileImage" src="https://dl.dropbox.com/scl/fi/wzokjwbeo4902sew6lfxm/ProfileGif.gif?rlkey=u0qckfd21j9uffekrg4f52woz" alt="Sup Photo" title="Sup Photo">
+        <img class="ProfileImage" src="https://fostmp3s.com/external/profilegif.gif" alt="Sup Photo" title="Sup Photo">
         </td>
         <!-- Right: Profile Information -->
         <td style="text-align: center; vertical-align: middle;">
@@ -1272,9 +1272,12 @@ border: solid 1px #ffffff;
 <td><div class="totallistens">Listeners</div></td>
 </td></table>
   </div>
-          <!-- Description -->
+
+
+
+ <!----------------------------Description --------------->
           <div style="margin: 10px; color: #ffffff; font-size: 15px; text-align: center;" alt="Description" title="Description">
-          I do not think I'm better than you. &#x2728;
+          <div id="supdescription"></div>
           </div>
         </td>
       </tr>
@@ -1447,10 +1450,19 @@ function Starter() {
 
 
 
-//---------------------------------------------------------------------------------------Play Rate fostmp3srate.json
-const rateResponse = await fetch("fostmp3srate.json", {
+//------------------------------------------------------------------------------------------External (Play Rate & Description)
+const rateResponse = await fetch("https://fostmp3s.com/external/fostmp3srate.json", {
   cache: "no-store"
 });
+
+fetch("https://fostmp3s.com/external/supdescription.json", { cache: "no-store" })
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById("supdescription").innerHTML = data.message;
+  });
+
+
+
 
 if (!rateResponse.ok) {
   throw new Error("Unable to load rate");
