@@ -1244,7 +1244,7 @@ border: solid 1px #ffffff;
       <tr>
         <!-- Left: Profile Image -->
         <td>
-        <img class="ProfileImage" src="https://fostmp3s.com/external/profilegif.gif" alt="Sup Photo" title="Sup Photo">
+        <img class="ProfileImage" src="https://fostmp3s.com/sup/profilegif.gif" alt="Sup Photo" title="Sup Photo">
         </td>
         <!-- Right: Profile Information -->
         <td style="text-align: center; vertical-align: middle;">
@@ -1454,11 +1454,11 @@ function Starter() {
 
 
 //------------------------------------------------------------------------------------------External (Play Rate & Description)
-const rateResponse = await fetch("https://fostmp3s.com/external/fostmp3srate.json", {
+const rateResponse = await fetch("https://fostmp3s.com/sup/fostmp3srate.json", {
   cache: "no-store"
 });
 
-fetch("https://fostmp3s.com/external/supdescription.json", { cache: "no-store" })
+fetch("https://fostmp3s.com/sup/supdescription.json", { cache: "no-store" })
   .then(response => response.json())
   .then(data => {
     document.getElementById("supdescription").innerHTML = data.message;
