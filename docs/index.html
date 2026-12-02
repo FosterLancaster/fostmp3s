@@ -289,7 +289,7 @@ audio {
   left: 0px;
   right: 0px;
   z-index: 3;
-  opacity: .1;
+  opacity: 0;
   transition-duration: .5s;
 }
 .songSelection {
@@ -304,7 +304,7 @@ audio {
   pointer-events: none;
   border-top-left-radius: 20px;
   border-bottom-right-radius: 20px;
-  opacity: .1;
+  opacity: 0;
   transition-duration: .5s;
 }
 /*------100vh Controls Sum Landscape = 246px (with frame) + 224px (without frame)-------*/
@@ -621,7 +621,7 @@ audio {
   width: 0;
 }
 input::placeholder {
-  color: rgba(203, 203, 203, .8);
+  color: rgba(255, 255, 255, .7);
 }
 input[type=range]::-webkit-slider-runnable-track {
   width: 100%;
@@ -1017,6 +1017,9 @@ border: solid 1px #ffffff;
 }
 
 @media screen and (max-width: 299px) {
+.Seven {
+  display: none;
+}
 .SupProfile {
   display: none;
 }
@@ -1028,9 +1031,6 @@ border: solid 1px #ffffff;
 }
 .youtubeEmbed {
   aspect-ratio: 1 / 1 !important;
-}
-.SupBtn {
-  display: none;
 }
 }
 
@@ -1331,7 +1331,7 @@ The views expressed by Foster Lancaster do not necessarily reflect Fost Records,
     </div>
           <img src="fmp3simages/PLAY.png" id="playLogo">
           <span class="moreInfo">
-            <span id="listenCounter"></span>&nbsp;Listens&nbsp;Left
+            <span id="listenCounter"></span>&nbsp;Listens
           </span>
         </div>
       </td>
@@ -1402,9 +1402,9 @@ function Starter() {
   songSelection.style.backgroundImage = "none";
 
   revealTimer = setTimeout(() => {
-    songSelection.style.opacity = "0.1";
-    controlbar.style.opacity = "0.1";
-  }, 4000);
+    songSelection.style.opacity = "0";
+    controlbar.style.opacity = "0";
+  }, 3000);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
