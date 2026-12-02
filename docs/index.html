@@ -525,8 +525,8 @@ audio {
   position: absolute;
   opacity: 1;
   overflow: hidden;
-  width: 175px;
-  height: 175px;
+  width: 150px;
+  height: 150px;
   animation: EmphasisIntro 1s ease-in forwards, Emphasis 10s linear 1s infinite;
   pointer-events: none;
 }
@@ -1063,7 +1063,7 @@ border: solid 1px #ffffff;
     opacity: 1;
   }
   50% {
-    opacity: .2;
+    opacity: 0;
   }
   100% {
     transform: translate(-50%, -50%) rotate(360deg);
@@ -1400,7 +1400,7 @@ function Starter() {
   revealTimer = setTimeout(() => {
     songSelection.style.opacity = "0";
     controlbar.style.opacity = "0";
-  }, 3000);
+  }, 1500);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
