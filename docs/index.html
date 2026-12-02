@@ -1409,7 +1409,7 @@ function Starter() {
   const songSelection = document.querySelector(".songSelection");
   const seven = document.querySelector(".Seven");
 
-  songSelection.style.opacity = "1";
+  songSelection.style.opacity = ".8";
   songSelection.style.overflowY = "auto";
   songSelection.style.pointerEvents = "auto";
 
@@ -2173,14 +2173,14 @@ if (p && typeof p.then === "function") {
 const selectSong = (index) => {
   // Reset Current Song
   if (window.currentsongindex !== -1 && songButtons[window.currentsongindex]) {
-    songButtons[window.currentsongindex].style.backgroundColor = '';
+    songButtons[window.currentsongindex].style.color = '#ffffff';
   }
                 
   window.currentsongindex = index;
                 
   if (songButtons[index]) {
     // Set Current Song
-    songButtons[index].style.backgroundColor = 'rgba(100, 99, 99, .45)';
+    songButtons[index].style.color = '#ffff00';
   }
 };
                 
