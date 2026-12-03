@@ -158,7 +158,7 @@ audio {
 }
 /*----Bars----*/
 .Password {
-  font-size: 19px;
+  font-size: 15px;
   font-family: 'Futura';
   line-height: 40px;
   height: 40px;
@@ -182,7 +182,7 @@ audio {
 }
 .PasswordSubmit {
   transition-duration: .1s;
-  font-size: 19px;
+  font-size: 15px;
   font-family: 'futura';
   height: 40px;
   margin: 0px;
@@ -217,7 +217,7 @@ audio {
   background-image: url('fmp3simages/FostMp3sLogo.png');
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: auto 60%;
+  background-size: auto 40%;
   border: double 5px #ffffff;
   background-color: transparent;
   filter: drop-shadow(0 0 1px #000000);
@@ -1357,38 +1357,6 @@ The views expressed by Foster Lancaster do not necessarily reflect Fost Records,
 
 <!------Music Player------>
 
-
-<script>
-//------------------------------------- Song Selection Reveal
-let revealTimer;
-
-function Starter() {
-  const songSelection = document.querySelector(".songSelection");
-  const seven = document.querySelector(".Seven");
-  const controlbar = document.querySelector(".ControlBar");
-  const musicHeader = document.querySelector(".MusicHeader");
-
-  clearTimeout(revealTimer);
-
-  songSelection.style.transition = "opacity 0.5s ease-in-out";
-  songSelection.style.opacity = "1";
-  controlbar.style.opacity = "1";
-
-  revealTimer = setTimeout(() => {
-    songSelection.style.opacity = "0";
-    controlbar.style.opacity = "0";
-  }, 1000);
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  const musicHeader = document.querySelector(".MusicHeader");
-
-  ["mouseenter", "mousemove", "wheel", "click", "touchstart", "touchmove", "scroll"].forEach(event => {
-    musicHeader.addEventListener(event, Starter, { passive: true, capture: true });
-  });
-});
-</script>
-
   <script type="module">
 //------------------------------------- fostmp3s Listens ------------------------------->
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
@@ -1909,26 +1877,40 @@ if (playLogo) {
   playLogo.src = selectedPlayImage;
 }
 
+
+const songSelection = document.querySelector(".songSelection");
+const controlBar = document.querySelector(".ControlBar");
+
 audio.addEventListener("play", () => {
   if (playLogo) {
     playLogo.src = "fmp3simages/PAUSE.png";
   }
+
   defaultImage?.classList.add("playing");
+  songSelection.style.opacity = "1";
+  controlBar.style.opacity = "1";
 });
 
 audio.addEventListener("pause", () => {
   if (playLogo) {
     playLogo.src = selectedPlayImage;
   }
+
   defaultImage?.classList.remove("playing");
+  songSelection.style.opacity = "0";
+  controlBar.style.opacity = "0";
 });
 
 audio.addEventListener("ended", () => {
   if (playLogo) {
     playLogo.src = selectedPlayImage;
   }
+
   defaultImage?.classList.remove("playing");
-});            
+  songSelection.style.opacity = "0";
+  controlBar.style.opacity = "0";
+;
+});     
                 
 //----- Call Classes
 const passwordBar         = document.querySelector('.PasswordBar');
@@ -2205,10 +2187,14 @@ songButtons.forEach((btn) => {
 
 
 
-   if (playBtn) {
+//---- Play Button
+if (playBtn) {
 
-  playBtn.addEventListener('click', () => {
-    Starter();
+  const handlePlayButton = () => {
+
+    if (typeof Starter === "function") {
+      Starter();
+    }
 
     if (window.currentsongindex === -1) {
       selectSong(0);
@@ -2217,21 +2203,16 @@ songButtons.forEach((btn) => {
     }
 
     togglePlayPause();
-  });
+  };
+
+  playBtn.addEventListener('click', handlePlayButton);
 
   playBtn.addEventListener('touchstart', (e) => {
     if (!audio) return;
 
     e.preventDefault();
+    handlePlayButton();
 
-    Starter();
-
-    if (window.currentsongindex === -1) {
-      selectSong(0);
-      playSong(0);
-    } else {
-      togglePlayPause();
-    }
   }, { passive: false });
 
 }
