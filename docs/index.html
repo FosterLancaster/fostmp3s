@@ -301,7 +301,6 @@ audio {
   background-size: cover;
   box-sizing: border-box;
   overflow-y: hidden;
-  pointer-events: none;
   border-top-left-radius: 20px;
   border-bottom-right-radius: 20px;
   opacity: 0;
@@ -1391,9 +1390,6 @@ function Starter() {
   songSelection.style.transition = "opacity 0.5s ease-in-out";
   songSelection.style.opacity = "1";
   controlbar.style.opacity = "1";
-  songSelection.style.overflowY = "auto";
-  songSelection.style.pointerEvents = "auto";
-  songSelection.style.backgroundImage = "none";
 
   revealTimer = setTimeout(() => {
     songSelection.style.opacity = "0";
