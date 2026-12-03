@@ -1889,7 +1889,7 @@ audio.addEventListener("play", () => {
 
   defaultImage?.classList.add("playing");
   songSelection.style.opacity = "1";
-  songSelection.style.pointerEvents = "auto";
+  songSelection.style.overflowY = "scroll";
   controlBar.style.opacity = "1";
 });
 
@@ -1900,7 +1900,7 @@ audio.addEventListener("pause", () => {
 
   defaultImage?.classList.remove("playing");
   songSelection.style.opacity = "0";
-  songSelection.style.pointerEvents = "none";
+  songSelection.style.overflowY = "hidden";
   controlBar.style.opacity = "0";
 });
 
@@ -1911,6 +1911,7 @@ audio.addEventListener("ended", () => {
 
   defaultImage?.classList.remove("playing");
   songSelection.style.opacity = "0";
+  songSelection.style.overflowY = "hidden";
   controlBar.style.opacity = "0";
 ;
 });     
