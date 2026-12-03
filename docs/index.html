@@ -312,6 +312,7 @@ audio {
 .Seven {
   width: calc(100% - 22px);
   height: calc(100svh - 217px);
+  min-height: 40px;
   border: solid 11px transparent;
   position: relative; /* important */
   opacity: 1;
@@ -403,6 +404,7 @@ audio {
   white-space: normal;
   overflow-wrap: break-word;
   word-wrap: break-word;
+  opacity: .7;
 }
 .playcountframe {
   color: #ddddb9;
@@ -1014,9 +1016,6 @@ border: solid 1px #ffffff;
 }
 
 @media screen and (max-width: 299px) {
-.Seven {
-  display: none;
-}
 .SupProfile {
   display: none;
 }
@@ -1138,7 +1137,6 @@ border: solid 1px #ffffff;
 
           <div align='center'>
             <div class="songSelection" id="songSelection"  alt="Song Selector" title="Song Selector">
-
 
             <audio id="introAudio" preload="auto" data-song-id="Sale" src="https://fosterlancaster.github.io/singles/FosterLancasterSale.mp3"></audio>
 
@@ -1311,7 +1309,7 @@ The views expressed by Foster Lancaster do not necessarily reflect Fost Records,
   <a href="https://fostmp3s.com/pw"target="_blank">
   <div class="MusicButton" id="buyBtn" alt="Buy Password" title="Buy Password">
       <img src="fmp3simages/PWBuy.png" id="buyLogo">
-      <span class="moreInfo">Support Password</span>
+      <span class="moreInfo">Support</span>
   </div>
   </a>
 </td>
@@ -1400,7 +1398,7 @@ function Starter() {
   revealTimer = setTimeout(() => {
     songSelection.style.opacity = "0";
     controlbar.style.opacity = "0";
-  }, 1500);
+  }, 1000);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
