@@ -53,7 +53,7 @@ a:hover {
 .totallistens {
   height: 16px;
   line-height: 16px;
-  color: #919191;
+  color: rgba(0, 0, 0, .4);
   font-size: 14px;
   text-align: center;
 }
@@ -62,7 +62,7 @@ a:hover {
   height: 13px;
   line-height: 13px;
   font-size: 12px;
-  background-color: #ffffff;
+  background-color: #d6b292;
   border: solid 2px #474747;
   color: #000000;
   border-radius: 5px;
@@ -135,10 +135,6 @@ audio {
 #buyBtn:hover .moreInfo {
   opacity: 1;
 }
-.PasswordBar:hover .PasswordSubmit {
-  width: 100px;
-  max-width: 100px;
-}
 .MusicHeader {
   transition-duration: .2s;
   position: relative;
@@ -195,6 +191,10 @@ audio {
   pointer-events: auto;
   background-color: #474747;
 }
+.PasswordBar:hover .PasswordSubmit {
+  width: 120px;
+  max-width: 120px;
+}
 .PasswordSubmit:hover {
   filter: invert(1);
 }
@@ -216,7 +216,7 @@ audio {
   border-radius: 90px;
   background-image: url('fmp3simages/FostMp3sLogo.png');
   background-repeat: no-repeat;
-  background-position: center center;
+  background-position: right center;
   background-size: auto 20px;
   border: double 5px #ffffff;
   background-color: transparent;
@@ -1017,9 +1017,6 @@ border: solid 1px #ffffff;
 }
 .youtubeEmbed {
   aspect-ratio: 1 / 1 !important;
-}
-.PasswordBar {
-  background-image: none;
 }
 }
 
