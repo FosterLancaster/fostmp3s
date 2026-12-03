@@ -50,14 +50,6 @@ a:hover {
   margin: 0 auto;
   border-spacing: 0;
 }
-.MainLogo {
-  width: 100px;
-  height: auto;
-  margin: 5px;
-  position: absolute;
-  bottom: 0px;
-  right: 0px;
-}
 .totallistens {
   height: 16px;
   line-height: 16px;
@@ -136,9 +128,6 @@ audio {
 .LancasterFrame:has(.MusicHeader:hover) .PasswordBar {
   height: 40px;
   opacity: 1;
-}
-.MusicHeader:hover {
-  padding: 0px;
 }
 #playBtn:hover .moreInfo {
   opacity: 1;
@@ -225,10 +214,10 @@ audio {
   margin: 4px 0px;
   overflow: hidden;
   border-radius: 90px;
-  background-image: url('fmp3simages/FostBranding.png');
+  background-image: url('fmp3simages/FostMp3sLogo.png');
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: contain;
+  background-size: auto 60%;
   border: double 5px #ffffff;
   background-color: transparent;
   filter: drop-shadow(0 0 1px #000000);
@@ -300,7 +289,7 @@ audio {
   background-image: radial-gradient(transparent 50%, rgba(255, 255, 255, .5));
   background-size: cover;
   box-sizing: border-box;
-  overflow-y: hidden;
+  overflow-y: auto;
   border-top-left-radius: 20px;
   border-bottom-right-radius: 20px;
   opacity: 0;
@@ -403,7 +392,7 @@ audio {
   white-space: normal;
   overflow-wrap: break-word;
   word-wrap: break-word;
-  opacity: .7;
+  opacity: .8;
 }
 .playcountframe {
   color: #ddddb9;
@@ -591,7 +580,7 @@ audio {
 }
 .volumeContainer {
   height: 45px;
-  width: 100px;
+  width: 130px;
   display: block;
 }
 .ControlBar > table {
@@ -994,7 +983,6 @@ border: solid 1px #ffffff;
 @media screen and (max-height: 350px) {
 .Seven {
   opacity: 0px;
-  pointer-events: none;
 }
 }
 
@@ -1184,9 +1172,6 @@ border: solid 1px #ffffff;
 
 
  <!----Not Pay On or Off-->
-
-<!------Music Header------>
-<div class="MusicHeader">
     
     <div id="SupOverlay">
       <div class="SupContent">
@@ -1297,8 +1282,10 @@ The views expressed by Foster Lancaster do not necessarily reflect Fost Records,
   
   </td>
   </table>
-  </div>
 
+
+<!----------------------------------------Music Header------>
+<div class="MusicHeader">
 
 <!-----Engage Bar---->
 <div class="EngageBar">
@@ -1312,7 +1299,6 @@ The views expressed by Foster Lancaster do not necessarily reflect Fost Records,
   </div>
   </a>
 </td>
-
       <td>
     <div class="MusicButton" id="playBtn" alt="Play/Pause Music" title="Play/Pause Music">
     <img class="Emphasis" src="fmp3simages/Emphasis.png">
@@ -1352,10 +1338,8 @@ The views expressed by Foster Lancaster do not necessarily reflect Fost Records,
               <source src="" type="audio/mp3">
               Your browser does not support the audio element.
             </audio>  
-</div>        
+       
 
-<!------Music Header end------> 
-            
 
 <!---Bottom Number-->
 <a href="https://fostmp3s.com/pw" target="_blank">
@@ -1366,15 +1350,13 @@ The views expressed by Foster Lancaster do not necessarily reflect Fost Records,
 </td></table>
 </div>
 </a>
-<a href="https://fostmp3s.com/fostmp3s" target="_blank">
-<img class="MainLogo" src="fmp3simages/FostMp3sLogo.png">
-</a>
+
+
+
 </div>
-</div>
-</div>
-</div>
+
 <!------Music Player------>
-</div>
+
 
 <script>
 //------------------------------------- Song Selection Reveal
@@ -1384,6 +1366,7 @@ function Starter() {
   const songSelection = document.querySelector(".songSelection");
   const seven = document.querySelector(".Seven");
   const controlbar = document.querySelector(".ControlBar");
+  const musicHeader = document.querySelector(".MusicHeader");
 
   clearTimeout(revealTimer);
 
@@ -1398,10 +1381,10 @@ function Starter() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const seven = document.querySelector(".LancasterFrame");
+  const musicHeader = document.querySelector(".MusicHeader");
 
   ["mouseenter", "mousemove", "wheel", "click", "touchstart", "touchmove", "scroll"].forEach(event => {
-    seven.addEventListener(event, Starter, { passive: true, capture: true });
+    musicHeader.addEventListener(event, Starter, { passive: true, capture: true });
   });
 });
 </script>
