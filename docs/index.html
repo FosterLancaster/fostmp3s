@@ -296,7 +296,7 @@ audio {
   transition-duration: .5s;
   pointer-events: none;
 }
-/*------100vh Controls Sum Landscape = 246px (with frame) + 224px (without frame)-------*/
+/*------100svh - 217px -------*/
 /*----Bars----*/
 .Seven {
   width: calc(100% - 22px);
@@ -306,6 +306,7 @@ audio {
   position: relative; /* important */
   opacity: 1;
   overflow-x: hidden;
+  display: block;
 }
 .shuffleBtn {
   position: relative;
@@ -326,9 +327,12 @@ audio {
   background-color: rgba(100, 99, 99, .8);
 }
 .OffMusicHeader {
+  /* 217px - 22px */
   -webkit-text-stroke: .035em #ffffff;
-  height: calc(100svh - 195px);
-  max-height: calc(100svh - 195px);
+  height: calc(100svh - 217px);
+  min-height: 40px;
+  max-height: calc(100svh - 217px);
+  border: solid 11px transparent;
   width: 100%;
   display: flex; 
   align-items: center; 
@@ -343,6 +347,7 @@ audio {
   background-repeat: no-repeat;
   background-position: center center;
   background-size: 100px auto;
+  display: block;
 }
 .songbutton {
   font-family: 'futura';
