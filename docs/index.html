@@ -360,7 +360,7 @@ audio {
   height: 90px;
   padding-left: 92px;
   line-height: 18px;
-  border: solid .5px rgb(203, 203, 203, .7);
+  border: solid .5px rgb(203, 203, 203, .5);
   background-color: transparent;
   text-align: center;
   box-sizing: border-box;
@@ -373,7 +373,7 @@ audio {
   text-overflow: ellipsis;
   display: flex;
   align-items: stretch; /* Centers text vertically */
-  background-image: linear-gradient(to top, rgba(0, 0, 0, .3), transparent 30%, transparent 70%, rgba(255, 255, 255, .3));
+  background-image: linear-gradient(to top, rgba(0, 0, 0, .4), transparent 30%, transparent 70%, rgba(255, 255, 255, .2));
   background-size: 100% 100%;
   background-position: center center;
 }
@@ -1340,7 +1340,7 @@ The views expressed by Foster Lancaster do not necessarily reflect Fost Records,
 
 
 <!---Bottom Number-->
-<a href="https://fostmp3s.com/pw" target="_blank">
+<a href="https://fostmp3s.com/fostmp3s" target="_blank">
 <div style="left: 50%; transform: translateX(-50%); position: absolute;">
 <table class="totallistensnumber">
 <td><div class="totalPlayCount">?</div></td>
@@ -2313,7 +2313,7 @@ window.submitPassword = () => {
     }
                 
 //----- Red (your note said Red but this is green; leaving your note)
-    if (passwordBar) passwordBar.style.backgroundColor = 'rgba(18, 177, 0, .7)';
+    if (passwordBar) passwordBar.style.border = 'double 5px rgba(18, 177, 0, .9)';
                 
     // Play First Song (optional)
     selectSong(0);
@@ -2327,7 +2327,7 @@ window.submitPassword = () => {
     }
                 
 //----- Green (your note said Green but this is red; leaving your note)
-    if (passwordBar) passwordBar.style.backgroundColor = 'rgba(255, 0, 1, .7)';
+    if (passwordBar) passwordBar.style.border = 'double 5px rgba(255, 0, 1, .7)';
   }
 };
                 
