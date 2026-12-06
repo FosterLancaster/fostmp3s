@@ -177,20 +177,19 @@ audio {
   transition-duration: .1s;
   font-size: 15px;
   font-family: 'futura';
-  height: 40px;
+  height: 0px;
   margin: 0px;
-  width: 0px;
-  max-width: 0px;
+  width: 120px;
   color: #cbcbcb;
   text-align: center;
   cursor: pointer;
   user-select: none; /* prevent highlighting text */
   pointer-events: auto;
   background-color: #474747;
+  overflow: hidden;
 }
 .PasswordBar:hover .PasswordSubmit {
-  width: 120px;
-  max-width: 120px;
+  height: 40px;
 }
 .PasswordSubmit:hover {
   filter: invert(1);
@@ -205,10 +204,8 @@ audio {
   transition-duration: .2s;
   width: auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
   width: calc(100% - 22.5px);
-  margin: 4px 0px;
+  margin: 4px;
   overflow: hidden;
   border-radius: 90px;
   background-image: url('fmp3simages/FostMp3sLogo.png');
