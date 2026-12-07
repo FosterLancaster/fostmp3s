@@ -226,14 +226,19 @@ audio {
   background-color: transparent;
   filter: drop-shadow(0 0 1px #000000);
 }
-/* PasswordUnlockBar */
-.PasswordUnlockBar {
-  position: relative;
-  width: 100%;
-  left: 0px;
-  overflow: hidden;
-  margin: 0px;
-  background-color: transparent;
+#passwordInput {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#passwordInput:focus {
+  outline: none;
+  box-shadow: none;
+}
+#passwordInput:not(:focus) {
+  caret-color: transparent;
 }
 .EngageBar {
   height: 93px;
