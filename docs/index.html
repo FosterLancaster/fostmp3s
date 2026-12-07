@@ -364,13 +364,13 @@ audio {
   font-size: 17px;
   color: #ffffff;
   position: relative;
-  width: calc(100% - 1px);
+  width: calc(100% - 2px);
   margin: 1px 0px;
   overflow: hidden;
   height: 90px;
   padding-left: 92px;
   line-height: 18px;
-  border: solid .5px rgb(203, 203, 203, .5);
+  border: solid 1px #ffffff;
   background-color: transparent;
   text-align: center;
   box-sizing: border-box;
@@ -408,11 +408,11 @@ audio {
   white-space: normal;
   overflow-wrap: break-word;
   word-wrap: break-word;
-  opacity: .9;
+  opacity: .3;
   border-radius: 50%;
 }
 .SongTitle span {
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: #000000;
   padding: 2px 5px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -2150,14 +2150,14 @@ if (p && typeof p.then === "function") {
 const selectSong = (index) => {
   // Reset Current Song
   if (window.currentsongindex !== -1 && songButtons[window.currentsongindex]) {
-    songButtons[window.currentsongindex].style.color = '#ffffff';
+    songButtons[window.currentsongindex].style.borderColor = '#ffffff';
   }
                 
   window.currentsongindex = index;
                 
   if (songButtons[index]) {
     // Set Current Song
-    songButtons[index].style.color = '#ddddb9';
+    songButtons[index].style.borderColor = '#ffff00';
   }
 };
                 
