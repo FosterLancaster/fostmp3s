@@ -2452,120 +2452,118 @@ function escapeHTML(text) {
 }
 
 
-
-//---- MAKE LINKS + YOUTUBE CLICKABLE
+//---- MAKE LINKS + YOUTUBE + VIMEO CLICKABLE
 
 function makeLinksClickable(text) {
 
   if (!text) return "";
 
-//---- YouTube URLs
-  const youtubePattern =
-    /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/gi;
+  const urlPattern =
+    /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+
+  let result = "";
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(urlPattern)) {
+
+    result += escapeHTML(
+      text.slice(lastIndex, match.index)
+    );
+
+    const url = match[0];
+
+    const punctuation =
+      url.match(/[.,!?;:)\]]+$/)?.[0] || "";
+
+    const cleanURL = punctuation
+      ? url.slice(0, -punctuation.length)
+      : url;
+
+    const href = /^www\./i.test(cleanURL)
+      ? `https://${cleanURL}`
+      : cleanURL;
 
 
-//----- Convert YouTube URLs into embeds FIRST
-  text = text.replace(
-    youtubePattern,
-    function(match, videoID) {
+//---- Detect YouTube URLs
 
-      return `
+    const youtubeMatch = href.match(
+      /^https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/i
+    );
+
+
+//---- Detect Vimeo URLs
+
+    const vimeoMatch = href.match(
+      /^https?:\/\/(?:(?:www\.)?vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)(?:\/([a-zA-Z0-9]+))?(?:\?[^#]*\bh=([a-zA-Z0-9]+))?(?=[/?#]|$)/i
+    );
+
+
+//---- YouTube Embed
+
+    if (youtubeMatch) {
+
+      result += `
         <div class="youtubeEmbed">
-
           <iframe
-            src="https://www.youtube.com/embed/${videoID}?rel=0"
+            src="https://www.youtube.com/embed/${youtubeMatch[1]}?rel=0"
             title="YouTube video"
             frameborder="0"
-            allow="
-              accelerometer;
-              autoplay;
-              clipboard-write;
-              encrypted-media;
-              gyroscope;
-              picture-in-picture;
-              web-share
-            "
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen>
           </iframe>
-
         </div>
       `;
 
+
+//---- Vimeo Embed
+
+    } else if (vimeoMatch) {
+
+      const videoID = vimeoMatch[1];
+      const hash = vimeoMatch[2] || vimeoMatch[3];
+
+      const embedURL =
+        `https://player.vimeo.com/video/${videoID}` +
+        (hash ? `?h=${hash}` : "");
+
+      result += `
+        <div class="vimeoEmbed">
+          <iframe
+            src="${embedURL}"
+            title="Vimeo video"
+            frameborder="0"
+            loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+            allowfullscreen>
+          </iframe>
+        </div>
+      `;
+
+
+//---- Normal Clickable Links
+
+    } else {
+
+      result += `
+        <a
+          href="${escapeHTML(href)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >${escapeHTML(cleanURL)}</a>
+      `;
+
     }
-  );
 
+    result += escapeHTML(punctuation);
 
-//---- Separate YouTube embeds from normal text
-  const parts = text.split(
-    /(<div class="youtubeEmbed">[\s\S]*?<\/div>)/gi
-  );
+    lastIndex = match.index + url.length;
 
+  }
 
-  return parts.map(function(part) {
+  result += escapeHTML(text.slice(lastIndex));
 
-//---- Don't escape the YouTube embed HTML
-    if (
-      part.toLowerCase().includes(
-        '<div class="youtubeembed">'
-      )
-    ) {
-
-      return part;
-
-    }
-
-
-//---- Escape normal text
-    const escapedText = escapeHTML(part);
-
-
-//---- Detect normal URLs
-    const urlPattern =
-      /(?:https?:\/\/|www\.)[^\s<]+/gi;
-
-
-    return escapedText.replace(
-      urlPattern,
-      function(url) {
-
-        // Remove punctuation from end of URL
-        const punctuationMatch =
-          url.match(/[.,!?;:)\]]+$/);
-
-
-        const punctuation =
-          punctuationMatch
-            ? punctuationMatch[0]
-            : "";
-
-
-        const cleanURL =
-          punctuation
-            ? url.slice(
-                0,
-                -punctuation.length
-              )
-            : url;
-
-
-        const href =
-          cleanURL.startsWith("www.")
-            ? `https://${cleanURL}`
-            : cleanURL;
-
-
-        return `
-          <a
-            href="${href}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >${cleanURL}</a>${punctuation}
-        `;
-
-      }
-    );
-
-  }).join("");
+  return result;
 
 }
 
