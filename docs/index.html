@@ -806,31 +806,30 @@ li {
 }
 .love {
   height: 45px;
-  overflow: hidden;
   position: absolute;
-  width: 250px;
-  max-width: 250px;
+  width: max-content;
+  max-width: 100%;
   left: 50%;
   bottom: 5px;
-  cursor: pointer;
-  transition-duration: .5s;
   transform: translateX(-50%);
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
+  transition-duration: .5s;
 }
 .love table {
   border-collapse: separate;
+  border-spacing: 20px 0;
+  table-layout: auto;
+  width: auto;
   margin: 0;
   padding: 0;
-  width: 100%;
-  table-layout: fixed;
-  border-spacing: 0;
 }
 .love td,
 .love th {
-  padding: 0px;
-  width: 33.333%;
+  padding: 0;
+  width: auto;
   text-align: center;
   vertical-align: middle;
 }
