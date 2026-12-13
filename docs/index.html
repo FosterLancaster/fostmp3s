@@ -1041,6 +1041,31 @@ background-image: url('fmp3simages/Text.png');
 }
 
 @media screen and (max-width: 299px) {
+  .love {
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  .love table {
+    width: auto;
+    margin: 0 auto !important;
+  }
+  .love td {
+    padding: 0;
+    text-align: center;
+  }
+  .love .postlike {
+    position: relative;
+    left: auto;
+    right: auto;
+    transform: none;
+    margin: 0 auto !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+  }
 .SupProfile {
   display: none;
 }
@@ -1073,12 +1098,11 @@ background-image: url('fmp3simages/Text.png');
     display: none;
   }
   .AlbumThumbnail, .playcountframe {
-    opacity: .5;
+    opacity: .7;
+    transition: opacity .2s ease;
   }
-  .SongButton:hover .AlbumThumbnail {
-    opacity: 1;
-  }
-  .SongButton:hover .playcountframe {
+  .songbutton:hover .AlbumThumbnail,
+  .songbutton:hover .playcountframe {
     opacity: 1;
   }
 }
