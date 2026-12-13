@@ -1041,31 +1041,35 @@ background-image: url('fmp3simages/Text.png');
 }
 
 @media screen and (max-width: 299px) {
-  .love {
-    width: 100%;
-    padding: 0;
-    box-sizing: border-box;
-    text-align: center;
-  }
-  .love table {
-    width: auto;
-    margin: 0 auto !important;
-  }
-  .love td {
-    padding: 0;
-    text-align: center;
-  }
-  .love .postlike {
-    position: relative;
-    left: auto;
-    right: auto;
-    transform: none;
-    margin: 0 auto !important;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-  }
+.love {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.love table,
+.love tbody,
+.love tr,
+.love td {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-spacing: 0;
+  gap: 0;
+}
+.love .postlike {
+  position: static;
+  margin: 0 !important;
+  transform: none;
+}
+.love td:not(:has(.postlike)) {
+  display: none;
+}
 .SupProfile {
   display: none;
 }
