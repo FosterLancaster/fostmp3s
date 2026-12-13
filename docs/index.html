@@ -3102,7 +3102,8 @@ onValue(likeRef, snapshot => {
   const likes = snapshot.val();
 
   if (typeof likes === "number") {
-    likeCount.textContent = likes.toLocaleString();
+    likeCount.textContent = formatPlays(likes);
+    likeButton.title = likes.toLocaleString();
   }
 
 });
