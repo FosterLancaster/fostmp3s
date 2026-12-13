@@ -3035,7 +3035,7 @@ if (!tiktokID) {
           <td>
   <button type="button" class="postbutton postlike" title="Like">
     <div class="postlikeicon"></div>
-    <div class="postlikecount">0</div>
+    <div class="postlikecount">?</div>
   </button>
 </td>
 
@@ -3049,52 +3049,90 @@ if (!tiktokID) {
 
 //---- RSS POST LIKE BUTTON
 
+(async () => {
+
 const postID =
   item.querySelector("guid")?.textContent?.trim() ||
   item.querySelector("link")?.textContent?.trim() ||
   title + rawContent;
 
-const likeKey = "SupLikes_" + postID;
+//---- Generate consistent Firebase post ID
+
+const postBytes = new TextEncoder().encode(postID);
+const postHash = await crypto.subtle.digest("SHA-256", postBytes);
+
+const safePostID = Array.from(new Uint8Array(postHash))
+  .map(byte => byte.toString(16).padStart(2, "0"))
+  .join("");
+
+const likeRef = ref(database, "supLikes/" + safePostID);
 
 const likeButton = li.querySelector(".postlike");
 const likeCount = li.querySelector(".postlikecount");
 
-let likes = Number(localStorage.getItem(likeKey));
+likeCount.textContent = "?";
+likeButton.disabled = true;
 
-//---- Generate initial random number
+//---- Generate initial number only once
 
-if (!Number.isFinite(likes) || likes < 1) {
+const initialLikes = Math.floor(Math.random() * 1000) + 1;
 
-  likes = Math.floor(Math.random() * 1000) + 1;
+runTransaction(likeRef, currentLikes => {
 
-  localStorage.setItem(likeKey, likes);
+  if (currentLikes === null) {
+    return initialLikes;
+  }
 
-}
+  return;
 
-//---- Display likes
+}, { applyLocally: false })
 
-likeCount.textContent = likes.toLocaleString();
+.then(() => {
+  likeButton.disabled = false;
+})
 
-//---- Unlimited likes
+.catch(error => {
+  console.error("Like initialization failed:", error);
+});
+
+//---- Universal live like count
+
+onValue(likeRef, snapshot => {
+
+  const likes = snapshot.val();
+
+  if (typeof likes === "number") {
+    likeCount.textContent = likes.toLocaleString();
+  }
+
+});
+
+//---- Unlimited universal likes
 
 likeButton.addEventListener("click", function(e) {
 
   e.preventDefault();
   e.stopPropagation();
 
-  likes++;
+  runTransaction(likeRef, currentLikes => {
 
-  localStorage.setItem(likeKey, likes);
+    if (typeof currentLikes !== "number") {
+      return;
+    }
 
-  likeCount.textContent = likes.toLocaleString();
+    return currentLikes + 1;
+
+  }, { applyLocally: false })
+
+  .catch(error => {
+    console.error("Like update failed:", error);
+  });
 
 });
 
+})();
 
-
-
-
-  feedList.appendChild(li);
+feedList.appendChild(li);
 
 });
 
