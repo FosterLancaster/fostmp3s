@@ -843,6 +843,7 @@ li {
   animation: color 3s linear infinite;
 }
 .postbutton {
+  min-height: 40px;
   display: block;
   align-items: center;      /* vertical center */
   justify-content: center;  /* centers contents if there's extra space */
@@ -855,22 +856,6 @@ li {
 }
 .postbutton:hover {
   background-color: rgb(255, 255, 255, .5);
-}
-.postsms, .postbuy {
-  width: 2em;
-  height: 2em;
-  max-width: 45px;
-  max-height: 45px;  
-  background-size: 2em 2em;
-  background-position: center;
-  background-repeat: no-repeat;
-  flex-shrink: 0;
-}
-.postsms {
-background-image: url('fmp3simages/Text.png');
-}
-.postbuy {
-  background-image: url('fmp3simages/SupPassword.png');
 }
 .up {
   position: absolute;
@@ -970,6 +955,52 @@ background-image: url('fmp3simages/Text.png');
   padding: 0 !important;
   border: 0 !important;
 }
+.postsms, .postbuy, .postlikeicon {
+  width: 2em;
+  height: 2em;
+  max-width: 45px;
+  max-height: 45px;  
+  background-size: 2em 2em;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+.postsms {
+background-image: url('fmp3simages/Text.png');
+}
+.postbuy {
+  background-image: url('fmp3simages/SupPassword.png');
+}
+.postlikeicon {
+  background-image: url('fmp3simages/Like.png');
+}
+.postlike {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0px;
+  padding: 0px;
+  height: 30px;
+  color: #ffffff;
+  background-color: transparent;
+  border: none;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.postlike:active {
+  transform: scale(.90);
+}
+.postlikecount {
+  margin: 5px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
   /*----Mini Player----*/
 @media screen and (max-width: 400px) {
 .playcountframe, .shuffleBtn, .songSelection, .volumeContainer {
@@ -1019,6 +1050,9 @@ background-image: url('fmp3simages/Text.png');
 .youtubeEmbed {
   aspect-ratio: 1 / 1 !important;
 }
+.postsms, .postbuy {
+  display: none;
+}
 }
 
 /*-------------------------------------------Touch Screen-------------------------------*/
@@ -1034,6 +1068,9 @@ background-image: url('fmp3simages/Text.png');
   }
   .AlbumThumbnail, .playcountframe {
     opacity: .5;
+  }
+  .SongButton:hover .AlbumThumbnail, .SongButton:hover .playcountframe {
+    opacity: 1;
   }
 }
 
@@ -1219,7 +1256,7 @@ background-image: url('fmp3simages/Text.png');
             <tr>
               <td>
                 <a href="https://fostmp3s.com/information" target="_blank">
-                  <div style="font-size: 18px; color: #723407;" alt="Foster Lancaster" title="Foster Lancaster">
+                  <div style="font-size: 18px; color: #ffffff;" alt="Foster Lancaster" title="Foster Lancaster">
                     Foster Lancaster
                   </div>
                 </a>
@@ -2958,12 +2995,67 @@ if (!tiktokID) {
             </a>
           </td>
 
+          <td>
+  <button type="button" class="postbutton postlike" title="Like">
+    <div class="postlikeicon"></div>
+    <div class="postlikecount">0</div>
+  </button>
+</td>
+
         </tr>
       </table>
 
     </div>
 
   `;
+
+
+//---- RSS POST LIKE BUTTON
+
+const postID =
+  item.querySelector("guid")?.textContent?.trim() ||
+  item.querySelector("link")?.textContent?.trim() ||
+  title + rawContent;
+
+const likeKey = "SupLikes_" + postID;
+
+const likeButton = li.querySelector(".postlike");
+const likeCount = li.querySelector(".postlikecount");
+
+let likes = Number(localStorage.getItem(likeKey));
+
+//---- Generate initial random number
+
+if (!Number.isFinite(likes) || likes < 1) {
+
+  likes = Math.floor(Math.random() * 1000) + 1;
+
+  localStorage.setItem(likeKey, likes);
+
+}
+
+//---- Display likes
+
+likeCount.textContent = likes.toLocaleString();
+
+//---- Unlimited likes
+
+likeButton.addEventListener("click", function(e) {
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  likes++;
+
+  localStorage.setItem(likeKey, likes);
+
+  likeCount.textContent = likes.toLocaleString();
+
+});
+
+
+
+
 
   feedList.appendChild(li);
 
