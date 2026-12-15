@@ -3066,9 +3066,9 @@ const likeCount = li.querySelector(".postlikecount");
 likeCount.textContent = "?";
 likeButton.disabled = true;
 
-//---- Generate initial number only once
+//------------------------------------------- Generate initial likes count only once
 
-const initialLikes = Math.floor(Math.random() * 1000) + 1;
+const initialLikes = Math.floor(Math.random() * 2000) + 1;
 
 runTransaction(likeRef, currentLikes => {
 
