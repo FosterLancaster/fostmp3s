@@ -2475,9 +2475,9 @@ document.getElementById("SupBtn").onclick = function(e) {
   document.getElementById("SupOverlay").style.height = "100%";
 
 //---- Only load if it hasn't already loaded
-  if (!supLoaded && !supLoading) {
-    loadSup();
-  }
+if (!supLoading) {
+  loadSup();
+}
 
 };
 
@@ -2651,11 +2651,11 @@ async function loadSup() {
 //---- FETCH RSS
 
 const response = await fetch(
-  "feed.xml",
-      {
-        cache: "no-store"
-      }
-    );
+  "https://raw.githubusercontent.com/FosterLancaster/fostmp3s/main/docs/feed.xml",
+  {
+    cache: "no-store"
+  }
+);
 
 
     if (!response.ok) {
