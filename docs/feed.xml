@@ -1,8 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <rss version="2.0">
   <channel>
     <title>Foster Lancaster</title>
     <link>https://fostmp3s.com/sup</link>
     <description>FostMp3s Sup Feed</description>
+    <item>
+      <title>Hi</title>
+      <description>Hi&lt;br&gt;&lt;img src="https://yt3.ggpht.com/Rwv4r6W2l67kEQOKL4EBCMTVAcrBurOmsesV_4bDliurubiJb4-6fUM369kC8g0Bl8PfC5m7-gInrkQ=s1600-c-fcrop64=1,2aab0000d555ffff-rw-nd-v1"&gt;</description>
+      <link>https://fostmp3s.com/sup</link>
+      <guid isPermaLink="false">0a164a26-72d4-4879-8356-ea94074bee66</guid>
+      <pubDate>Wed, 16 Dec 2026 23:06:36 GMT</pubDate>
+    </item>
   </channel>
 </rss>
