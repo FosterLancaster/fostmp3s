@@ -71,7 +71,7 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
 }
 .totallistensnumber {
   width: fit-content;
@@ -81,7 +81,6 @@ a:hover {
   border-radius: 5px;
   overflow: hidden;
   display: inline-flex;
-  align-items: center;
   vertical-align: middle;
 }
 .totallistens img {
@@ -740,9 +739,10 @@ input[type="range"]::-webkit-slider-thumb {
   max-height: 100%;
   width: 325px;
   max-width: 100%;
-  margin: 0px auto 0px auto;
+  margin: 4px auto 4px auto;
   border-radius: 0px;
   border-top: solid 1px #cbcbcb;
+  border-bottom: solid 1px #cbcbcb;
 }
 #closeSup {
   font-size: 18px;
@@ -787,9 +787,6 @@ input[type="range"]::-webkit-slider-thumb {
   box-sizing: border-box;
   text-align: left;
 }
-li:hover {
-  background-position: center calc(100% - 20px);
-}
 li {
   list-style: none;
   background-color: #838282;
@@ -803,6 +800,7 @@ li {
   position: relative;
   pointer-events: auto;
   transition-duration: .5s;
+  background-image: linear-gradient(to top, rgba(0, 0, 0, .3) 0px, transparent 50px, transparent 100%);
 }
 .love {
   height: 45px;
@@ -893,17 +891,17 @@ li {
   font-size: 13px;
   padding: 0px 3px 0px 3px;
   overflow: hidden;
-  height: 19px;
-  line-height: 18.5px;
-  border-radius: 5px;
+  height: 22px;
+  line-height: 22px;
+  border-radius: 10px;
   cursor: pointer; 
   color: #ffffff;
   background-color: #474747;
 }
 .SupProfile {
   height: auto; 
-  width: calc(100% - 10px); 
-  margin: 0px 5px 0px 5px; 
+  width: calc(100% - 40px); 
+  margin: 0px 20px 0px 20px; 
   position: relative;
   line-height: 20px;
   justify-content: right;
@@ -913,9 +911,10 @@ li {
   display: block; 
   border: solid 1px #cbcbcb; 
   height: auto; 
-  width: 30vh; 
-  max-width: 150px; 
-  border-radius: 20px;
+  width: 120px; 
+  max-width: 30vw; 
+  border-radius: 30px;
+  margin: 10px;
 }
 .feedDescription {
   display: block !important;
@@ -1297,17 +1296,8 @@ background-image: url('fmp3simages/Text.png');
 
 <div align="center">
 
-<div class="totallistensnumber">
-  <div class="totalPlayCount">?</div>
-  <div class="totallistens">
-    <img src="fmp3simages/FostBranding.png">
-    Listeners
-  </div>
-</div>
-
-
  <!----------------------------Description --------------->
-          <div style="margin: 10px; color: #ffffff; font-size: 15px; text-align: center;" alt="Description" title="Description">
+          <div style="width: 200px; color: #ffffff; font-size: 15px; text-align: center;" alt="Description" title="Description">
           <div id="supdescription"></div>
           </div>
         </td>
@@ -1315,8 +1305,8 @@ background-image: url('fmp3simages/Text.png');
     </table>
     
 
-<div style="font-size: 12px; line-height: 15px; color: #d6d6d6; margin: 5px; max-width: 325px;">
-The views expressed by Foster Lancaster do not necessarily reflect Fost Records, and any information needs to be treated like fiction until confirmed by reliable sources.
+<div style="font-family: arial; font-size: 11px; line-height: 13px; color: #d6d6d6; margin: 5px; max-width: 325px;">
+The views expressed by Foster Lancaster are his alone. Any information needs to be treated like fiction until confirmed by reliable sources.
 </div>
 
 <a onclick="
@@ -1350,6 +1340,24 @@ The views expressed by Foster Lancaster do not necessarily reflect Fost Records,
 <ul class="SupPosts" id="feed">
   </ul>
 </div>
+
+
+
+
+<div style="left: 50%; transform: translateX(-50%); position: relative;">
+
+<div class="totallistensnumber">
+  <div class="totalPlayCount">?</div>
+  <div class="totallistens">
+    <img src="fmp3simages/FostBranding.png">
+    Listeners
+  </div>
+</div>
+
+
+</div>
+
+
   
   </div>
   </div>
