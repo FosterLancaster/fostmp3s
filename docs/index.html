@@ -1285,8 +1285,8 @@ background-image: url('fmp3simages/Text.png');
             <tr>
               <td>
                 <a href="https://fostmp3s.com/information" target="_blank">
-                  <div style="font-size: 18px; color: #000000; text-decoration: underline;" alt="Foster Lancaster" title="Foster Lancaster">
-                    Foster Lancaster
+                  <div style="font-size: 18px; color: #000000;" alt="Foster Lancaster" title="Foster Lancaster">
+                    Foster Lancaster <img src="fmp3simages/Verification.png" style="height: 15px; width: 15px; margin-bottom: -1px;" alt="Verified" title="Verified">
                   </div>
                 </a>
               </td>
@@ -3081,13 +3081,45 @@ runTransaction(likeRef, currentLikes => {
 
 //---- Universal live like count
 
+//---- Universal live like count
+
+let initializingLikes = false;
+
 onValue(likeRef, snapshot => {
 
   const likes = snapshot.val();
 
   if (typeof likes === "number") {
+
     likeCount.textContent = formatPlays(likes);
     likeButton.title = likes.toLocaleString();
+    likeButton.disabled = false;
+
+  } else if (likes === null && !initializingLikes) {
+
+    initializingLikes = true;
+
+    const initialLikes =
+      Math.floor(Math.random() * 2501) + 500;
+
+    runTransaction(likeRef, currentLikes => {
+
+      if (currentLikes === null) {
+        return initialLikes;
+      }
+
+      return;
+
+    }, { applyLocally: false })
+
+    .catch(error => {
+      console.error("Like initialization failed:", error);
+    })
+
+    .finally(() => {
+      initializingLikes = false;
+    });
+
   }
 
 });
