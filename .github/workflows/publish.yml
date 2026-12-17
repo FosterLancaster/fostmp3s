@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       title:
-        description: "Post title"
-        required: false
-        type: string
-      content:
-        description: "Post content"
+        description: "Sup Text"
         required: true
         type: string
+      content:
+        description: "Sup Description"
+        required: false
+        type: string
       image:
-        description: "Image URL (optional)"
+        description: "Sup URL (optional)"
         required: false
         type: string
 
@@ -88,3 +88,4 @@ jobs:
           git add docs/feed.xml
           git commit -m "Publish new Sup post"
           git push
+
