@@ -1466,9 +1466,12 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 
 
 //------------------------------------------------------------------------------------------External (Play Rate & Description)
-const rateResponse = await fetch("https://fostmp3s.com/sup/fostmp3srate.json", {
-  cache: "no-store"
-});
+const response = await fetch(
+  "https://suppublish.fostmp3s.workers.dev/?t=" + Date.now(),
+  {
+    cache: "no-store"
+  }
+);
 
 fetch("https://fostmp3s.com/sup/supdescription.json", { cache: "no-store" })
   .then(response => response.json())
@@ -2650,13 +2653,9 @@ async function loadSup() {
 
 //---- FETCH RSS
 
-const response = await fetch(
-  "https://raw.githubusercontent.com/FosterLancaster/fostmp3s/main/docs/feed.xml",
-  {
-    cache: "no-store"
-  }
-);
-
+fetch("https://suppublish.fostmp3s.workers.dev/?t=" + Date.now(), {
+  cache: "no-store"
+})
 
     if (!response.ok) {
 
@@ -3057,9 +3056,9 @@ const likeCount = li.querySelector(".postlikecount");
 likeCount.textContent = "?";
 likeButton.disabled = true;
 
-//------------------------------------------- Generate initial likes count only once
+//------------------------------------------- Generate initial likes count only once 10-510
 
-const initialLikes = Math.floor(Math.random() * 2501) + 500;
+const initialLikes = Math.floor(Math.random(500) * 1) + 10;
 
 runTransaction(likeRef, currentLikes => {
 
