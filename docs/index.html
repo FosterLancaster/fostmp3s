@@ -1466,12 +1466,13 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 
 
 //------------------------------------------------------------------------------------------External (Play Rate & Description)
-const response = await fetch(
-  "https://suppublish.fostmp3s.workers.dev/?t=" + Date.now(),
+const rateResponse = await fetch(
+  "https://fostmp3s.com/fostmp3srate.json",
   {
     cache: "no-store"
   }
 );
+
 
 fetch("https://fostmp3s.com/sup/supdescription.json", { cache: "no-store" })
   .then(response => response.json())
