@@ -2231,6 +2231,7 @@ const selectSong = (index) => {
   // Reset Current Song
   if (window.currentsongindex !== -1 && songButtons[window.currentsongindex]) {
     songButtons[window.currentsongindex].style.borderColor = 'rgb(255, 255, 255, .3)';
+    songButtons[window.currentsongindex].style.backgroundColor = 'transparent';
   }
                 
   window.currentsongindex = index;
@@ -2238,6 +2239,7 @@ const selectSong = (index) => {
   if (songButtons[index]) {
     // Set Current Song
     songButtons[index].style.borderColor = '#ddddb9';
+    songButtons[index].style.backgroundColor = 'rgba(221, 221, 185, .8)';
   }
 };
                 
