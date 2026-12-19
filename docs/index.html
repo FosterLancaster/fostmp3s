@@ -762,7 +762,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 #supdescription {
   color: #ffffff;
-  width: auto;
+  font-size: 10px;
 }
 #closeSup {
   font-size: 18px;
@@ -912,7 +912,8 @@ li {
   min-height: 250px;
   max-height: 50vh;
   width: calc(100% - 80px); 
-  margin: 0px 40px 0px 40px; 
+  max-width: 325px;
+  margin: auto;
   position: relative;
   line-height: 20px;
   display: flex;
@@ -922,6 +923,8 @@ li {
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center center;
+  border-top-left-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 .vimeoEmbed {
   width: 100%;
@@ -1298,7 +1301,7 @@ background-image: url('fmp3simages/Text.png');
   <!-- Sup Profile Content -->
           <!-- Name + Verification -->
           <a href="https://fostmp3s.com/information" target="_blank">
-          <table>
+          <table style="background-color: rgba(255, 255, 255, .5);">
                     <td>
                     <div style="font-size: 18px; color: #000000;" alt="Foster Lancaster" title="Foster Lancaster">
                     Foster Lancaster 
@@ -1314,7 +1317,7 @@ background-image: url('fmp3simages/Text.png');
         </a>
 
  <!---------------Description --------------->
-<div style="background-color: rgba(0, 0, 0, .3); width: 100%; width: 100%; font-size: 15px;" alt="Description" title="Description">
+<div style="background-color: rgba(0, 0, 0, .3); width: 100%; font-size: 15px; height: 25px; line-height: 25px;" alt="Description" title="Description">
 <div id="supdescription"></div>
  <!---------------Disclaimer --------------->
 </div>
