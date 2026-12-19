@@ -844,21 +844,6 @@ li {
   z-index: 1;
   animation: color 3s linear infinite;
 }
-.postbutton {
-  min-height: 40px;
-  display: block;
-  align-items: center;      /* vertical center */
-  justify-content: center;  /* centers contents if there's extra space */
-  position: relative;
-  width: auto;
-  border-radius: 5px;
-  transition-duration: .5s;
-  pointer-events: auto;
-  cursor: pointer;
-}
-.postbutton:hover {
-  background-color: rgb(255, 255, 255, .5);
-}
 .up {
   position: absolute;
   width: 40%;
@@ -958,6 +943,25 @@ li {
   padding: 0 !important;
   border: 0 !important;
 }
+.postbutton {
+  min-height: 40px;
+  display: block;
+  align-items: center;      /* vertical center */
+  justify-content: center;  /* centers contents if there's extra space */
+  position: relative;
+  width: auto;
+  border-radius: 5px;
+  pointer-events: auto;
+  cursor: pointer;
+  transition-duration: .1s;
+}
+.postbutton:hover {
+  background-color: rgb(255, 255, 255, .1);
+}
+.postbutton:active {
+  transform: scale(1.5);
+  background-color: #ffff00;
+}
 .postsms, .postbuy, .postlikeicon {
   width: 2em;
   height: 2em;
@@ -996,9 +1000,6 @@ background-image: url('fmp3simages/Text.png');
   pointer-events: auto;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-}
-.postlike:active {
-  transform: scale(.90);
 }
 .postlikecount {
   margin: 5px;
@@ -1424,8 +1425,8 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 </a>
 
 
-
 </div>
+
 
 <!------Music Player------>
 
