@@ -760,6 +760,10 @@ input[type="range"]::-webkit-slider-thumb {
   border-top: solid 1px #cbcbcb;
   border-bottom: solid 1px #cbcbcb;
 }
+#supdescription {
+  color: #ffffff;
+  width: auto;
+}
 #closeSup {
   font-size: 18px;
   color: #cbcbcb;
@@ -875,9 +879,13 @@ li {
 .up3 { left: 20%; bottom: 0%;  animation-delay: .75s; }
 .up4 { left: 60%; bottom: 0%;  animation-delay: 1s; }
 .Latest {
-  position: relative; 
-  line-height: 42.5px;
-  transform-origin: top right;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
   background-color: transparent;
   z-index: 3;
 }
@@ -901,28 +909,18 @@ li {
 }
 .SupProfile {
   height: auto; 
+  min-height: 200px;
   width: calc(100% - 40px); 
   margin: 0px 20px 0px 20px; 
   position: relative;
   line-height: 20px;
-  justify-content: right;
-  display: block;
-}
-.ProfileImage {
-  display: block; 
-  border: solid 1px #cbcbcb; 
-  height: auto; 
-  width: 12vh; 
-  max-width: 80px;
-  border-radius: 10px;
-  margin: 10px 10px 0px 0px;
-}
-.feedDescription {
-  display: block !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  line-height: 0 !important;
-  font-size: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-image: url('https://fostmp3s.com/sup/profile.gif');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
 }
 .vimeoEmbed {
   width: 100%;
@@ -1052,18 +1050,14 @@ background-image: url('fmp3simages/Text.png');
 }
 
 @media screen and (max-height: 400px) {
-.Latest {
-  width: 130px;
-  top: calc(50% + 77.5px);
-}
-.LatestButton {
-  width: 40px;
-}
 .SupProfile {
   display: none;
 }
 .SupHeader, .SupInner{
   border-bottom: none;
+}
+.Latest {
+  display: none;
 }
 }
 
@@ -1298,69 +1292,61 @@ background-image: url('fmp3simages/Text.png');
 
 
 <div class="SupProfile">
-  <div align="center">
-    <table>
-      <tr>
-        <!-- Left: Profile Image -->
-        <td>
-        <img class="ProfileImage" src="https://fostmp3s.com/sup/profilegif.gif" alt="Sup Photo" title="Sup Photo">
-        </td>
-        <!-- Right: Profile Information -->
-        <td style="text-align: center; vertical-align: middle;">
+<div align="right">
+
+  <!-- Sup Profile Content -->
           <!-- Name + Verification -->
-          <table style="margin: 0 auto;">
-            <tr>
-              <td>
-                <a href="https://fostmp3s.com/information" target="_blank">
-                  <div style="font-size: 18px; color: #000000;" alt="Foster Lancaster" title="Foster Lancaster">
-                    Foster Lancaster <img src="fmp3simages/Verification.png" style="height: 15px; width: 15px; margin-bottom: -1px;" alt="Verified" title="Verified">
-                  </div>
-                </a>
+          <a href="https://fostmp3s.com/information" target="_blank">
+          <table>
+                    <td>
+                    <div style="font-size: 18px; color: #000000;" alt="Foster Lancaster" title="Foster Lancaster">
+                    Foster Lancaster 
+                    </div>
+                    </td>
+
+                    <td>
+                    <img src="fmp3simages/Verification.png" style="height: 15px; width: 15px; margin-bottom: -1px;" alt="Verified" title="Verified">
+                    </td>
+                  
               </td>
-            </tr>
           </table>
-<!-- Total Listens -->
-
-<div align="center">
-
- <!----------------------------Description --------------->
-          <div style="width: 200px; color: #ffffff; font-size: 15px; text-align: center;" alt="Description" title="Description">
-          <div id="supdescription"></div>
-          </div>
-        </td>
-      </tr>
-    </table>
-    
-
-<div style="font-family: arial; font-size: 11px; line-height: 13px; color: #d6d6d6; margin: 5px; max-width: 325px;">
+        </a>
+        <br>
+ <!---------------Description --------------->
+<div style="background-color: rgba(0, 0, 0, .3); width: 100%; width: 100%; font-size: 15px;" alt="Description" title="Description">
+<div id="supdescription"></div>
+ <!---------------Disclaimer --------------->
+<div style="width: auto; font-family: arial; font-size: 11px; line-height: 13px; color: #d6d6d6; margin: 5px;">
 The views expressed by Foster Lancaster are his alone. Any information needs to be treated like fiction until confirmed by reliable sources.
 </div>
+</div>
+</div>
+</div>
 
-<a onclick="
-  const body = document.querySelector('.SupBody');
-  body.scrollTo({
-    top: body.scrollHeight,
-    behavior: 'smooth'
-  });
-">
-  <div class="LatestButton" style="border: solid 1px #cbcbcb;">
-    First or... &darr; 
-  </div>
-</a>
+<div class="Latest">
 
-<a onclick="
-  const body = document.querySelector('.SupBody');
-  body.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-">
-  <div class="LatestButton" style="border: solid 1px #cbcbcb;">
-    Last/after &uarr;
-  </div>
-</a>
+  <a onclick="
+    document.querySelector('.SupBody').scrollTo({
+      top: document.querySelector('.SupBody').scrollHeight,
+      behavior: 'smooth'
+    });
+  ">
+    <div class="LatestButton" style="border: solid 1px #cbcbcb;">
+      First or... &darr;
+    </div>
+  </a>
 
-  </div>
+  <a onclick="
+    document.querySelector('.SupBody').scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  ">
+    <div class="LatestButton" style="border: solid 1px #cbcbcb;">
+      Last/after &uarr;
+    </div>
+  </a>
+
 </div>
 
 <div class="SupBody">
@@ -1372,9 +1358,6 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
   </div>
   </div>
   
-  
-  </td>
-  </table>
 
 
 <!----------------------------------------Music Header------>
