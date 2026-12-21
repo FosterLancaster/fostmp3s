@@ -807,6 +807,15 @@ input[type="range"]::-webkit-slider-thumb {
   box-sizing: border-box;
   text-align: left;
 }
+.SupPosts li img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 45svh;
+  object-fit: contain;
+  margin: 0 auto;
+}
 li {
   list-style: none;
   background-color: #838282;
@@ -890,8 +899,8 @@ li {
   font-size: 13px;
   padding: 0px;
   overflow: hidden;
-  height: 22px;
-  line-height: 22px;
+  height: 30px;
+  line-height: 30px;
   border-radius: 5px;
   cursor: pointer; 
   color: #ffffff;
@@ -913,6 +922,7 @@ li {
   background-position: center center;
   border-top-left-radius: 20px;
   border-bottom-right-radius: 20px;
+  overflow: hidden;
 }
 .vimeoEmbed {
   width: 100%;
@@ -963,7 +973,7 @@ li {
 }
 .postbutton:hover {
   background-color: rgba(0, 0, 0, 0.5);
-  transform: scale(1.25);
+  transform: scale(1.1);
 }
 .postsms, .postbuy, .postlikeicon {
   width: 2em;
