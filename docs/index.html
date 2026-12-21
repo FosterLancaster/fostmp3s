@@ -1469,6 +1469,9 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 //------------------------------------------------------------------------------------------External (Play Rate & Description)
 
 let PLAYS_PER_6H = 0;
+let LIKES_MIN = 0;
+let LIKES_MAX = 0;
+
 let rateLoaded = false;
 
 try {
@@ -1485,6 +1488,7 @@ try {
   }
 
   const rateConfig = await rateResponse.json();
+
   const rate = Number(rateConfig.PLAYS_PER_6H);
 
   if (!Number.isFinite(rate) || rate < 0) {
@@ -1494,8 +1498,27 @@ try {
   PLAYS_PER_6H = rate;
   rateLoaded = true;
 
+  const min = rateConfig.LIKES_MIN;
+  const max = rateConfig.LIKES_MAX;
+
+  if (
+    Number.isSafeInteger(min) &&
+    Number.isSafeInteger(max) &&
+    min >= 0 &&
+    max >= min
+  ) {
+    LIKES_MIN = min;
+    LIKES_MAX = max;
+  }
+
 } catch (error) {
   console.error("Rate loading failed:", error);
+}
+
+function generateInitialLikes() {
+  return Math.floor(
+    Math.random() * (LIKES_MAX - LIKES_MIN + 1)
+  ) + LIKES_MIN;
 }
 
 //---- Sup Description
@@ -3089,7 +3112,8 @@ likeButton.disabled = true;
 
 //------------------------------------------- Generate initial likes count only once 10-500
 
-const initialLikes = Math.floor(Math.random() * 10001) + 1;
+const initialLikes = generateInitialLikes();
+
 
 runTransaction(likeRef, currentLikes => {
 
@@ -3140,8 +3164,7 @@ updateLikeDisplay();
 
     initializingLikes = true;
 
-    const initialLikes =
-      Math.floor(Math.random() * 2501) + 500;
+    const initialLikes = generateInitialLikes();
 
     runTransaction(likeRef, currentLikes => {
 
