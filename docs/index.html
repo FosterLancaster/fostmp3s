@@ -755,7 +755,7 @@ input[type="range"]::-webkit-slider-thumb {
   max-height: 100%;
   width: 325px;
   max-width: 100%;
-  margin: 4px auto 46px auto;
+  margin: 4px auto 44px auto;
   border-radius: 0px;
   border-top: solid 1px #cbcbcb;
   border-bottom: solid 1px #cbcbcb;
@@ -878,27 +878,17 @@ li {
 .up2 { left: 40%; bottom: 0%;  animation-delay: .5s; }
 .up3 { left: 20%; bottom: 0%;  animation-delay: .75s; }
 .up4 { left: 60%; bottom: 0%;  animation-delay: 1s; }
-.Latest {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  width: 100%;
-  background-color: transparent;
-  z-index: 3;
-}
+
 .LatestButton:hover {
   filter: invert(1);
 }
 .LatestButton {
-  display: inline-block; 
+  display: block; 
   text-align: center; 
-  width: 150px; 
-  margin: 0px;
+  width: calc(100% - 2px);
+  margin: 0px 0px;
   font-size: 13px;
-  padding: 0px 3px 0px 3px;
+  padding: 0px;
   overflow: hidden;
   height: 22px;
   line-height: 22px;
@@ -1280,10 +1270,7 @@ background-image: url('fmp3simages/Text.png');
       <div class="SupContent">
       <button id="closeSup">X</button>
       <div class="SupInner">
-        <div class="SupHeader">
-          <div style="position: relative; z-index: 1;">
-</div>
-
+<div class="SupHeader">
 <div align="center" style="margin: 0px 0px 0px 7.5px; height: 48px; border-collapse: collapse;">
   <img src="fmp3simages/Sup.png"
            style="display: block; max-height: 48px;"
@@ -1322,9 +1309,10 @@ background-image: url('fmp3simages/Text.png');
 </div>
 </div>
 
-<div class="Latest">
 
-  <a onclick="
+<div class="SupBody">
+
+   <a onclick="
     document.querySelector('.SupBody').scrollTo({
       top: document.querySelector('.SupBody').scrollHeight,
       behavior: 'smooth'
@@ -1334,6 +1322,15 @@ background-image: url('fmp3simages/Text.png');
       First or... &darr;
     </div>
   </a>
+
+
+<div style="width: auto; font-family: arial; font-size: 11px; line-height: 13px; color: #d6d6d6; margin: 5px;">
+The views expressed by Foster Lancaster are his alone. Any information needs to be treated like fiction until confirmed by reliable sources.
+</div>
+
+<ul class="SupPosts" id="feed">
+  </ul>
+
 
   <a onclick="
     document.querySelector('.SupBody').scrollTo({
@@ -1346,16 +1343,6 @@ background-image: url('fmp3simages/Text.png');
     </div>
   </a>
 
-</div>
-
-<div class="SupBody">
-
-<div style="width: auto; font-family: arial; font-size: 11px; line-height: 13px; color: #d6d6d6; margin: 5px;">
-The views expressed by Foster Lancaster are his alone. Any information needs to be treated like fiction until confirmed by reliable sources.
-</div>
-
-<ul class="SupPosts" id="feed">
-  </ul>
 </div>
 
   </div>
@@ -3124,9 +3111,19 @@ runTransaction(likeRef, currentLikes => {
 
 //---- Universal live like count
 
-//---- Universal live like count
-
 let initializingLikes = false;
+let currentLikeCount = null;
+
+function updateLikeDisplay() {
+  if (currentLikeCount === null) return;
+
+  likeCount.textContent = likeButton.matches(":hover")
+    ? currentLikeCount.toLocaleString()
+    : formatPlays(currentLikeCount);
+}
+
+likeButton.addEventListener("mouseenter", updateLikeDisplay);
+likeButton.addEventListener("mouseleave", updateLikeDisplay);
 
 onValue(likeRef, snapshot => {
 
@@ -3134,7 +3131,8 @@ onValue(likeRef, snapshot => {
 
   if (typeof likes === "number") {
 
-    likeCount.textContent = formatPlays(likes);
+    currentLikeCount = likes;
+updateLikeDisplay();
     likeButton.title = likes.toLocaleString();
     likeButton.disabled = false;
 
