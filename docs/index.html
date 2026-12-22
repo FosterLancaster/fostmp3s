@@ -1022,6 +1022,34 @@ background-image: url('fmp3simages/Text.png');
 
   /*----Full Size----*/
 @media screen and (min-width: 700px) {
+body {
+  background-color: #f0f0f0;
+}
+.EngageBar {
+  height: 123px;
+  display: block;
+  overflow: visible;
+}
+.EngageBar table {
+  height: 123px;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;        /* 🔑 forces equal-width cells */
+}
+.songbutton {
+  height: 150px;
+  padding-left: 152px;
+}
+.songbutton:hover, .songbutton:focus {
+  height: calc(150px + 5vw);
+  padding-left: calc(152px + 5vw);
+}
+.plays {
+  padding: 60px;
+}
+.Seven {
+  height: calc(100svh - 247px);
+}
 .PasswordSubmit {
   width: 200px;
 }
@@ -1032,8 +1060,27 @@ background-image: url('fmp3simages/Text.png');
   background-attachment: scroll;
   background-size: 100px auto;
 }
+#playLogo,
+#buyLogo,
+.SupBtn {
+  height: auto;
+  width: 150px;
+  max-width: 100%;
+  z-index: auto;
 }
-
+.Emphasis {
+  width: 300px;
+  height: 300px;
+}
+.Password {
+  padding: 0px 2px;
+  text-indent: 0px;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+  font-size: 20px;
+}
+}
   /*----Mini Player----*/
 @media screen and (max-width: 400px) {
 .playcountframe, .shuffleBtn, .songSelection, .volumeContainer {
