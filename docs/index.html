@@ -324,13 +324,16 @@ audio {
 /*----Bars----*/
 .Seven {
   width: calc(100% - 22px);
-  height: calc(100svh - 217px);
   min-height: 40px;
   border: solid 11px transparent;
   position: relative; /* important */
   opacity: 1;
   overflow-x: hidden;
   display: block;
+}
+.Seven, .OffMusicHeader {
+  height: calc(100svh - 217px);
+  max-height: calc(100svh - 217px);
 }
 .shuffleBtn {
   position: relative;
@@ -347,15 +350,10 @@ audio {
   background-position: center center;
   background-repeat: no-repeat;
 }
-.shuffleBtn:hover {
-  background-color: rgba(100, 99, 99, .8);
-}
 .OffMusicHeader {
   /* 217px - 22px */
   -webkit-text-stroke: .035em #ffffff;
-  height: calc(100svh - 217px);
   min-height: 40px;
-  max-height: calc(100svh - 217px);
   border: solid 11px transparent;
   width: 100%;
   display: flex; 
@@ -372,6 +370,9 @@ audio {
   background-position: center center;
   background-size: contain;
   display: block;
+}
+.shuffleBtn:hover {
+  background-color: rgba(100, 99, 99, .8);
 }
 .songbutton {
   font-family: 'futura';
@@ -1056,7 +1057,7 @@ background-image: url('fmp3simages/Text.png');
 .plays {
   padding: 60px;
 }
-.Seven {
+.Seven, .OffMusicHeader {
   height: calc(100svh - 247px);
 }
 .PasswordSubmit {
