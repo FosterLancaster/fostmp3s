@@ -869,34 +869,6 @@ li {
   text-align: center;
   vertical-align: middle;
 }
-.upeffect {
-  opacity: .7;
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 80px;
-  height: 80px;
-  z-index: 1;
-  animation: color 3s linear infinite;
-}
-.up {
-  position: absolute;
-  width: 40%;
-  height: 40%;
-  background: url('fmp3simages/Star.png') center/contain no-repeat;
-  opacity: 0;
-  animation: floatup 1s infinite linear;
-  background-color: transparent;
-}
-/* 4 locations */
-.up1 { left: 0%;  bottom: 0%;  animation-delay: .25s; }
-.up2 { left: 40%; bottom: 0%;  animation-delay: .5s; }
-.up3 { left: 20%; bottom: 0%;  animation-delay: .75s; }
-.up4 { left: 60%; bottom: 0%;  animation-delay: 1s; }
-
 .LatestButton:hover {
   filter: invert(1);
 }
@@ -1447,12 +1419,6 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
       <td>
     <div class="MusicButton" id="playBtn" alt="Play/Pause Music" title="Play/Pause Music">
     <img class="Emphasis" src="fmp3simages/Emphasis.png">
-    <div class="upeffect">
-      <span class="up up1"></span>
-      <span class="up up2"></span>
-      <span class="up up3"></span>
-      <span class="up up4"></span>
-    </div>
           <img src="fmp3simages/PLAY.png" id="playLogo">
           <span class="moreInfo">
             <span id="listenCounter"></span>&nbsp;Listens
