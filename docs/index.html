@@ -38,12 +38,12 @@ body {
   background: transparent;
 }
 a {
-  color: #000000;
+  color: #ddddb9;
   text-decoration: none;
   transition-duration: .5s;
 }
 a:hover {
-  color: #ddddb9;
+  color: #ffff00;
 }
 /* Hide default audio controls */
 .fostmp3s {
@@ -83,7 +83,6 @@ a:hover {
   font-size: 13px;
   height: 100%;
   color: #ffffff;
-  background-color: #646363;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,6 +97,13 @@ a:hover {
   overflow: hidden;
   display: inline-flex;
   vertical-align: middle;
+  background-color: #646363;
+  background-size: 100px auto;
+  background-position: 0px center;
+  background-attachment: scroll;
+  background-repeat: repeat;
+  background-image: linear-gradient(to top, rgba(0, 0, 0, .5), transparent, rgba(255, 255, 255, .5), transparent, rgba(0, 0, 0, .3));
+  animation: shine linear 5s infinite;
 }
 .totallistens img {
   height: 25px;
@@ -823,7 +829,7 @@ li {
   list-style: none;
   background-color: #838282;
   filter: drop-shadow(0px 0px 3px #000000);
-  color: #ffffff;
+  color: #000000;
   border-radius: 5px;
   padding: 10px 10px 60px 10px;
   margin: 5px 5px 15px 5px;
@@ -1006,7 +1012,7 @@ background-image: url('fmp3simages/Text.png');
   gap: 0px;
   padding: 0px;
   height: 30px;
-  color: #ffffff;
+  color: #ddddb9;
   background-color: transparent;
   border: none;
   border-radius: 5px;
@@ -1181,6 +1187,11 @@ background-image: url('fmp3simages/Text.png');
   .totallistensnumber {
     display: none;
   }------*/
+}
+
+@keyframes shine {
+  0% { background-position: center 0px;}
+  100% { background-position: center 100px; }
 }
 
 @keyframes bounce {
@@ -1369,7 +1380,7 @@ background-image: url('fmp3simages/Text.png');
         </a>
 
  <!---------------Description --------------->
-<div style="background-color: rgba(221, 221, 185, .8); width: calc(100% - 10px); padding: 0px 5px; height: 25px; line-height: 25px;" alt="Description" title="Description">
+<div style="background-color: rgba(255, 255, 255, .8); width: calc(100% - 10px); padding: 0px 5px; height: 25px; line-height: 25px;" alt="Description" title="Description">
 <div style="font-size: 13px; color: #000000;" id="supdescription"></div>
  <!---------------Disclaimer --------------->
 </div>
