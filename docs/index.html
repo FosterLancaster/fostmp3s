@@ -2014,28 +2014,19 @@ const prevBtn       = document.getElementById('prevBtn');
 const Password      = document.getElementById('passwordInput');
 
 
-//---- Random 4 Pick Play
-                const playImages = [
-'fmp3simages/PLAY1.png',
-'fmp3simages/PLAY2.png',
-'fmp3simages/PLAY3.png',
-'fmp3simages/PLAY4.png'
-                ];
-const selectedPlayImage =
-  playImages[Math.floor(Math.random() * playImages.length)];
+const selectedPlayImage = 'fmp3simages/Play.png'
 
 // Show the play button immediately on page load
 if (playLogo) {
   playLogo.src = selectedPlayImage;
 }
 
-
 const songSelection = document.querySelector(".songSelection");
 const controlBar = document.querySelector(".ControlBar");
 
 audio.addEventListener("play", () => {
   if (playLogo) {
-    playLogo.src = "fmp3simages/PAUSE.png";
+    playLogo.src = "fmp3simages/Pause.png";
   }
 
   defaultImage?.classList.add("playing");
