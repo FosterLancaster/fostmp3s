@@ -467,7 +467,6 @@ audio {
   background-size: 100% 100%;
   background-position: center center;
   background-repeat: no-repeat;
-  filter: drop-shadow(0px 0px 1px #ffffff);
 }
 .playcount {
   position: static; /* remove the absolute positioning */
@@ -536,6 +535,7 @@ audio {
   width: 90px;
   max-width: 100%;
   z-index: auto;
+  transition: .3s;
 }
 .SupBtn {
   cursor: pointer;
@@ -1338,8 +1338,8 @@ background-image: url('fmp3simages/Text.png');
         </a>
 
  <!---------------Description --------------->
-<div style="background-color: rgba(255, 255, 255, .8); width: calc(100% - 10px); padding: 0px 5px; height: 25px; line-height: 25px;" alt="Description" title="Description">
-<div style="font-size: 13px; color: #000000;" id="supdescription"></div>
+<div style="background-color: rgba(100, 99, 99, .8); width: calc(100% - 10px); padding: 0px 5px; height: 25px; line-height: 25px;" alt="Description" title="Description">
+<div style="font-size: 13px; color: #cbcbcb;" id="supdescription"></div>
  <!---------------Disclaimer --------------->
 </div>
 </div>
