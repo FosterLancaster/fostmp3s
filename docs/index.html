@@ -68,7 +68,7 @@ a:hover {
 }
 .totalPlayCount {
   width: auto;
-  padding-left: 10px;
+  padding: 0px 10px;
   font-size: 13px;
   height: 100%;
   display: flex;
@@ -89,7 +89,7 @@ a:hover {
 }
 .totallistensnumber {
   width: fit-content;
-  margin: 7px;
+  margin: 6px;
   height: 25px;
   border-radius: 4px;
   overflow: hidden;
@@ -102,6 +102,7 @@ a:hover {
   background-repeat: repeat;
   background-image: linear-gradient(to top, rgba(0, 0, 0, .5), transparent, rgba(255, 255, 255, .5), transparent, rgba(0, 0, 0, .3));
   animation: shine linear 4s infinite;
+  border: 1px solid #ffffff;
 }
 .totallistens img {
   height: 25px;
@@ -694,6 +695,25 @@ input[type="range"]::-webkit-slider-thumb {
   position: relative;
   margin-top: -6px;
 }
+.LatestButton:hover {
+  filter: invert(1);
+}
+.LatestButton {
+  display: block; 
+  text-align: center; 
+  width: calc(100% - 2px);
+  margin: 0px 0px;
+  font-size: 15px;
+  padding: 0px;
+  overflow: hidden;
+  height: 35px;
+  line-height: 35px;
+  border-radius: 0px;
+  cursor: pointer; 
+  color: #ffffff;
+  background-color: #474747;
+  transition: 1s;
+}
 #SupOverlay {
   position: fixed;
   bottom: 0px;
@@ -757,8 +777,8 @@ input[type="range"]::-webkit-slider-thumb {
   max-width: 100%;
   margin: 4px auto 49px auto;
   border-radius: 0px;
-  border-top: solid 1px #cbcbcb;
-  border-bottom: solid 1px #cbcbcb;
+  border-top: solid 1px #000;
+  border-bottom: solid 1px #000000;
 }
 #supdescription {
   color: #ffffff;
@@ -859,24 +879,6 @@ li {
   width: auto;
   text-align: center;
   vertical-align: middle;
-}
-.LatestButton:hover {
-  filter: invert(1);
-}
-.LatestButton {
-  display: block; 
-  text-align: center; 
-  width: calc(100% - 2px);
-  margin: 0px 0px;
-  font-size: 13px;
-  padding: 0px;
-  overflow: hidden;
-  height: 30px;
-  line-height: 30px;
-  border-radius: 5px;
-  cursor: pointer; 
-  color: #ffffff;
-  background-color: #474747;
 }
 .SupProfile {
   height: 35svh; 
@@ -1353,13 +1355,13 @@ background-image: url('fmp3simages/Text.png');
       behavior: 'smooth'
     });
   ">
-    <div class="LatestButton" style="border: solid 1px #cbcbcb;">
-      First or... &darr;
+    <div class="LatestButton">
+      Faster &darr;
     </div>
   </a>
 
 
-<div style="width: auto; font-family: arial; font-size: 11px; line-height: 13px; color: #d6d6d6; margin: 5px;">
+<div style="width: auto; font-size: 10px; line-height: 15px; color: #ffffff; margin: 5px;">
 The views expressed by Foster Lancaster are his alone. Any information needs to be treated like fiction until confirmed by reliable sources.
 </div>
 
@@ -1373,8 +1375,8 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
       behavior: 'smooth'
     });
   ">
-    <div class="LatestButton" style="border: solid 1px #cbcbcb;">
-      Last/after &uarr;
+    <div class="LatestButton">
+      Last and after &uarr;
     </div>
   </a>
 
@@ -1443,8 +1445,8 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 
 <div class="totallistensnumber">
   <div class="totalPlayCount">?</div>
-  <div class="totallistens">
-    <img src="fmp3simages/FostBranding.png">
+  <img src="fmp3simages/FostBranding.png">
+  <div class="totallistens">  
     Listeners
   </div>
 </div>
