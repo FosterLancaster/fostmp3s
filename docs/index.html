@@ -703,7 +703,7 @@ input[type="range"]::-webkit-slider-thumb {
 .LatestButton {
   display: block; 
   text-align: center; 
-  width: calc(100% - 2px);
+  width: 100%;
   margin: 0px 0px;
   font-size: 15px;
   padding: 0px;
@@ -1357,7 +1357,8 @@ background-image: url('fmp3simages/Text.png');
       behavior: 'smooth'
     });
   ">
-    <div class="LatestButton">
+    <div class="LatestButton" style="border-bottom-left-radius: 50%;
+  border-bottom-right-radius: 50%;">
       Faster &darr;
     </div>
   </a>
@@ -1377,7 +1378,8 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
       behavior: 'smooth'
     });
   ">
-    <div class="LatestButton">
+    <div class="LatestButton" style="border-top-left-radius: 50%;
+  border-top-right-radius: 50%;">
       Last and after &uarr;
     </div>
   </a>
