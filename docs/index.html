@@ -68,7 +68,7 @@ a:hover {
 }
 .totalPlayCount {
   width: auto;
-  padding: 0px 10px;
+  padding: 0px 5px;
   font-size: 13px;
   height: 100%;
   display: flex;
@@ -78,7 +78,7 @@ a:hover {
 }
 .totallistens {
   width: auto;
-  padding: 0px 10px;
+  padding: 0px;
   font-size: 13px;
   height: 100%;
   color: #000000;
@@ -88,6 +88,7 @@ a:hover {
   gap: 5px;
 }
 .totallistensnumber {
+  padding: 0px 10px;
   width: fit-content;
   margin: 6.5px;
   height: 25px;
@@ -100,7 +101,7 @@ a:hover {
   background-position: 0px center;
   background-attachment: scroll;
   background-repeat: repeat;
-  background-image: linear-gradient(to top, rgba(0, 0, 0, .3), transparent, rgba(255, 255, 255, .5), transparent, rgba(0, 0, 0, .3));
+  background-image: linear-gradient(to top, rgba(0, 0, 0, .35), transparent, rgba(255, 255, 255, .35), transparent, rgba(0, 0, 0, .35));
   animation: shine linear 4s infinite;
   border: 1px solid #000000;
 }
@@ -217,7 +218,8 @@ audio {
   background-color: #474747;
   overflow: hidden;
   transition-duration: .5s;
-  border-radius: 90px;
+  border-top-right-radius: 90px;
+  border-bottom-right-radius: 90px;
 }
 .PasswordBar:hover .PasswordSubmit {
   opacity: 1;
@@ -779,10 +781,10 @@ input[type="range"]::-webkit-slider-thumb {
   max-height: 100%;
   width: 325px;
   max-width: 100%;
-  margin: 4px auto 47px auto;
+  margin: 0px auto 47px auto;
   border-radius: 0px;
-  border-top: solid 1px #000;
-  border-bottom: solid 1px #000000;
+  border-top: solid 1px #cbcbcb;
+  border-bottom: solid 1px #cbcbcb;
 }
 #supdescription {
   color: #ffffff;
@@ -889,7 +891,7 @@ li {
   min-height: 200px;
   width: calc(100% - 80px); 
   max-width: 325px;
-  margin: auto;
+  margin: 0px auto;
   position: relative;
   line-height: 20px;
   display: flex;
@@ -1449,8 +1451,8 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 <div style="z-index: 4; left: 50%; transform: translateX(-50%); position: absolute;">
 
 <div class="totallistensnumber">
-  <div class="totalPlayCount">?</div>
   <img src="fmp3simages/FostBranding.png">
+  <div class="totalPlayCount">?</div>
   <div class="totallistens">  
     Listeners
   </div>
