@@ -1492,6 +1492,10 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
   const analytics = getAnalytics(app);
   const database = getDatabase(app);
 
+
+  //---------------------------------------Max Listens----------------------------------//
+  const MAX_LISTENS = 18;
+
   let lastPlayedSongId = null;
   const highestDisplayed = {};
   const dailyChecked = {};
@@ -2102,7 +2106,6 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) && volumeControl) {
 }
                 
 //-------------------------------------------------------------- Set Listen Count
-const MAX_LISTENS = 12;
 const LISTENS_KEY = 'listensLeft';
                 
 //---- Check If Paid For Infinite
