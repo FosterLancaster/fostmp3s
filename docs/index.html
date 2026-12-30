@@ -74,14 +74,14 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #000000;
 }
 .totallistens {
   width: auto;
   padding: 0px 10px;
   font-size: 13px;
   height: 100%;
-  color: #ffffff;
+  color: #000000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,14 +95,14 @@ a:hover {
   overflow: hidden;
   display: inline-flex;
   vertical-align: middle;
-  background-color: #646363;
+  background-color: #ddddb9;
   background-size: 50px auto;
   background-position: 0px center;
   background-attachment: scroll;
   background-repeat: repeat;
   background-image: linear-gradient(to top, rgba(0, 0, 0, .5), transparent, rgba(255, 255, 255, .5), transparent, rgba(0, 0, 0, .3));
   animation: shine linear 4s infinite;
-  border: 1px solid #ffffff;
+  border: 1px solid #000000;
 }
 .totallistens img {
   height: 25px;
@@ -1923,11 +1923,13 @@ function updateTotalPlays() {
     .querySelectorAll(".totalPlayCount")
     .forEach(el => {
 
-      el.textContent =
-        formatPlays(total);
+    const listeners = Math.floor(total / MAX_LISTENS);
 
-      el.title =
-        total.toLocaleString();
+    el.textContent =
+    formatPlays(listeners);
+
+    el.title =
+    listeners.toLocaleString();
 
     });
 
