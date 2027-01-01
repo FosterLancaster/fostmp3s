@@ -1081,8 +1081,15 @@ background-image: url('fmp3simages/Text.png');
   margin: 0px auto 50px auto;
 }
 .PasswordBar {
-  width: calc(100% - 10px);
-  margin: 0px;
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 20px);
+  max-width: 450px;
+  margin: 0;
+  z-index: 4;
+}
 }
 
 @media screen and (max-height: 350px) {
@@ -1441,27 +1448,23 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
     </tr>
   </table>
 </div>
+</div>
 
 
 <!-----Password Unlocker---->
 <div align="center">
     <div id="passwordUnlock" class="PasswordBar">
-
-
 <!---Bottom Number-->
-
 <div class="totallistensnumber">
   <div class="totalPlayCount">?</div>
   <div class="totallistens">  
     Listeners
   </div>
 </div>
-
-
   <input id="passwordInput" class="Password" type="password" placeholder="P A S S W O R D" alt="Support Password Here" title="Support Password Here"/>
   <div class="PasswordSubmit" id="passwordSubmit" onclick="submitPassword()" alt="Submit" title="Submit">Enter</div>
-    </div>
-    </div>
+  </div>
+  </div>
 
             <audio class="audio-player" id="audio" preload="auto">
               <source src="" type="audio/mp3">
