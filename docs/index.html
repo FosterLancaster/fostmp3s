@@ -80,9 +80,9 @@ a:hover {
   background-attachment: scroll;
   background-repeat: repeat;
   position: absolute;
-  bottom: 5px;
+  bottom: -40px;
+  left: max(10px, calc(50% - 225px));
   color: #ffffff;
-  left: 15px;
   animation: PasswordAlternate 3s linear infinite;
 }
 .Password::placeholder {
@@ -223,6 +223,7 @@ body:has(.Password:focus) .totallistensnumber {
   width: auto;
   display: flex;
   width: calc(100% - 10px);
+  max-width: 450px;
   margin: 0px;
   overflow: visible;
   border-radius: 90px;
@@ -1431,15 +1432,6 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 <!-----Password Unlocker---->
 <div align="center">
     <div id="passwordUnlock" class="PasswordBar">
-      <input id="passwordInput" class="Password" type="password" placeholder="P A S S W O R D" alt="Support Password Here" title="Support Password Here"/>
-      <div class="PasswordSubmit" id="passwordSubmit" onclick="submitPassword()" alt="Submit" title="Submit">Enter</div>
-    </div>
-    </div>
-            <audio class="audio-player" id="audio" preload="auto">
-              <source src="" type="audio/mp3">
-              Your browser does not support the audio element.
-            </audio>  
-       
 
 
 <!---Bottom Number-->
@@ -1455,6 +1447,17 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 
 </div>
 
+
+
+      <input id="passwordInput" class="Password" type="password" placeholder="P A S S W O R D" alt="Support Password Here" title="Support Password Here"/>
+      <div class="PasswordSubmit" id="passwordSubmit" onclick="submitPassword()" alt="Submit" title="Submit">Enter</div>
+    </div>
+    </div>
+            <audio class="audio-player" id="audio" preload="auto">
+              <source src="" type="audio/mp3">
+              Your browser does not support the audio element.
+            </audio>  
+       
 
 
 
