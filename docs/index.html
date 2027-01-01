@@ -52,7 +52,7 @@ a:hover {
 .totalPlayCount {
   width: auto;
   padding: 0px 5px;
-  font-size: 12px;
+  font-size: 14px;
   height: 100%;
   display: flex;
   align-items: center;
@@ -61,7 +61,7 @@ a:hover {
 .totallistens {
   width: auto;
   padding: 0px;
-  font-size: 12px;
+  font-size: 14px;
   height: 100%;
   display: flex;
   align-items: center;
@@ -82,7 +82,7 @@ a:hover {
   position: absolute;
   bottom: 0px;
   left: 0px;
-  color: #ffffff;
+  color: #ddddb9;
   opacity: 0;
   animation: PasswordAlternate 4s linear 2s infinite;
 }
@@ -180,21 +180,21 @@ audio {
   white-space: nowrap;
   text-overflow: ellipsis;
   display: block;
-  background-color: rgba(0, 0, 0, .2);
   border-top-left-radius: 90px;
   border-bottom-left-radius: 90px;
   position: relative;
   z-index: 4;
 }
-body:has(.Password:focus) .totallistensnumber {
-  display: none;
-  animation: none;
-}
 body:has(.Password:focus) .Password::placeholder {
   animation: none;
 }
+body:has(.Password:focus) .totallistensnumber,
+body:has(.Password:not(:placeholder-shown)) .totallistensnumber {
+  display: none;
+  animation: none;
+}
 .PasswordSubmit {
-  font-size: 15px;
+  font-size: 14px;
   font-family: 'futura';
   opacity: 0;
   height: 40px;
@@ -218,7 +218,7 @@ body:has(.Password:focus) .Password::placeholder {
   filter: invert(1);
 }
 .PasswordBar {
-  font-size: 12px;
+  font-size: 14px;
   position: relative;
   z-index: 4;
   max-height: 40px;
@@ -239,8 +239,7 @@ body:has(.Password:focus) .Password::placeholder {
   background-attachment: scroll;
   background-size: 50px auto;
   border: double 5px #ffffff;
-  background-color: transparent;
-  filter: drop-shadow(0 0 1px #000000);
+  background-color: rgba(0, 0, 0, .3);
 }
 #passwordInput {
   -webkit-appearance: none;
