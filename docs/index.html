@@ -187,7 +187,11 @@ audio {
   z-index: 4;
 }
 body:has(.Password:focus) .totallistensnumber {
-  width: 0px;
+  animation: none;
+  display: none;
+}
+body:has(.Password:focus) .Password::placeholder {
+  animation: none;
 }
 .PasswordSubmit {
   font-size: 15px;
@@ -231,9 +235,9 @@ body:has(.Password:focus) .totallistensnumber {
   border-radius: 90px;
   background-image: url('fmp3simages/FostMp3sLogo.png');
   background-repeat: no-repeat;
-  background-position: right 10px center;
+  background-position: right 15px center;
   background-attachment: scroll;
-  background-size: 60px auto;
+  background-size: 50px auto;
   border: double 5px #ffffff;
   background-color: transparent;
   filter: drop-shadow(0 0 1px #000000);
@@ -1028,14 +1032,14 @@ background-image: url('fmp3simages/Text.png');
   height: calc(100svh - 196px);
 }
 .PasswordSubmit {
-  width: 200px;
+  width: 160px;
 }
 .PasswordBar {
   background-image: url('fmp3simages/FostMp3sLogo.png');
   background-repeat: no-repeat;
-  background-position: right 40px center;
+  background-position: right 30px center;
   background-attachment: scroll;
-  background-size: 100px auto;
+  background-size: 80px auto;
 }
 #playLogo,
 #buyLogo,
