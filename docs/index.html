@@ -83,13 +83,14 @@ a:hover {
   bottom: 0px;
   left: max(calc(50% - 225px));
   color: #ffffff;
-  animation: PasswordAlternate 4s linear infinite;
+  opacity: 0;
+  animation: PasswordAlternate 4s linear 2s infinite;
 }
 .Password::placeholder {
   text-align: left;
   text-indent: 0;
   opacity: 1;
-  animation: PasswordAlternate 4s linear -2s infinite;
+  animation: PasswordAlternate 4s linear 0s infinite;
 }
 .totallistens img {
   height: 25px;
@@ -1449,19 +1450,16 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 </div>
 
 
-
-
-      <input id="passwordInput" class="Password" type="password" placeholder="P A S S W O R D" alt="Support Password Here" title="Support Password Here"/>
-      <div class="PasswordSubmit" id="passwordSubmit" onclick="submitPassword()" alt="Submit" title="Submit">Enter</div>
+  <input id="passwordInput" class="Password" type="password" placeholder="P A S S W O R D" alt="Support Password Here" title="Support Password Here"/>
+  <div class="PasswordSubmit" id="passwordSubmit" onclick="submitPassword()" alt="Submit" title="Submit">Enter</div>
     </div>
     </div>
+
             <audio class="audio-player" id="audio" preload="auto">
               <source src="" type="audio/mp3">
               Your browser does not support the audio element.
             </audio>  
        
-
-
 
 
 <!------Music Player------>
