@@ -80,7 +80,7 @@ a:hover {
   background-attachment: scroll;
   background-repeat: repeat;
   position: absolute;
-  bottom: -40px;
+  bottom: 0px;
   left: max(10px, calc(50% - 225px));
   color: #ffffff;
   animation: PasswordAlternate 3s linear infinite;
@@ -184,6 +184,8 @@ audio {
   background-color: rgba(0, 0, 0, .2);
   border-top-left-radius: 90px;
   border-bottom-left-radius: 90px;
+  position: relative;
+  z-index: 4;
 }
 body:has(.Password:focus) .totallistensnumber {
   width: 0px;
@@ -1435,7 +1437,6 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 
 
 <!---Bottom Number-->
-<div style="z-index: 4; position: absolute;">
 
 <div class="totallistensnumber">
   <img src="fmp3simages/FostBranding.png">
@@ -1445,7 +1446,6 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
   </div>
 </div>
 
-</div>
 
 
 
