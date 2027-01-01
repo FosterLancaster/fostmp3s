@@ -84,7 +84,13 @@ a:hover {
   color: #ffffff;
   left: 50%;
   transform: translateX(-50%);
+  animation: PasswordAlternate 3s linear infinite;
+}
+.Password::placeholder {
+  text-align: left;
+  text-indent: 0;
   opacity: 1;
+  animation: PasswordAlternate 3s linear -1.5s infinite;
 }
 .totallistens img {
   height: 25px;
@@ -167,9 +173,7 @@ audio {
   margin: 0px;
   width: calc(100% - 80px);
   max-width: calc(100% - 80px);
-  -webkit-appearance: none;
   color: #ffffff;
-  appearance: none;
   flex-grow: 1; /* if in a flex container */
   min-width: 0; /* prevent overflow in flex */
   overflow: hidden;
@@ -182,10 +186,8 @@ audio {
   border-top-left-radius: 90px;
   border-bottom-left-radius: 90px;
 }
-.Password::placeholder {
-  text-align: left;
-  text-indent: 0;
-  opacity: 1;
+body:has(.Password:focus) .totallistensnumber {
+  width: 0px;
 }
 .PasswordSubmit {
   font-size: 15px;
@@ -1064,9 +1066,6 @@ background-image: url('fmp3simages/Text.png');
   justify-content: center;
   padding: 0px;
 }
-.totallistensnumber {
-  display: none;
-}
 .SupBody {
   margin: 0px auto 0px auto;
 }
@@ -1151,6 +1150,18 @@ background-image: url('fmp3simages/Text.png');
   .totallistensnumber {
     display: none;
   }------*/
+}
+
+@keyframes PasswordAlternate {
+  0%, 45% {
+    opacity: 1;
+  }
+  50%, 95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 @keyframes EmphasisIntro {
@@ -1433,7 +1444,6 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
 
 
 <!---Bottom Number-->
-<a href="https://fostmp3s.com/fostmp3s" target="_blank">
 <div style="z-index: 4; left: 50%; transform: translateX(-50%); position: absolute;">
 
 <div class="totallistensnumber">
@@ -1444,9 +1454,8 @@ The views expressed by Foster Lancaster are his alone. Any information needs to 
   </div>
 </div>
 
-
 </div>
-</a>
+
 
 
 
